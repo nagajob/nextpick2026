@@ -107,3 +107,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 }
+
+/* 설문 집계 (admin) */
+.sv-row{padding:10px 0;border-top:1px solid var(--line)}.sv-row>b{display:block;margin-bottom:6px}.sv-row>span{color:var(--muted)}

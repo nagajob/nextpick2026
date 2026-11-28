@@ -100,6 +100,9 @@ pre.code{white-space:pre-wrap;font:12.5px/1.6 var(--f-body);background:rgba(4,8,
         <div class="panel"><h3>항목별 평균 득점률 <span class="hint" style="font-weight:400" id="critBasis"></span></h3><div id="critAvg"></div><p class="hint" style="margin-top:8px">흰 선 = 2025년 68명 평균 득점률</p></div>
         <div class="panel"><h3>가점 현황</h3><div id="bonusStat"></div></div>
       </div>
+      <div class="panel"><h3>참여 설문 집계 <span class="hint" style="font-weight:400" id="svBasis"></span> <button class="btn btn-sm" id="svCsv" style="float:right"><svg class="icon"><use href="#i-dl"/></svg>설문 응답 CSV</button></h3>
+        <p class="hint">제출 4단계에서 받은 응답. 2025년 신청 구글폼과 같은 문항이라 결과보고에 나란히 쓸 수 있음(2025: 만족도 4.64 · 도움 4.70 · 추천 4.60, 행동 변화 1위 입사서류 수정·보완 61.4%). 주관식은 CSV에서 봄</p>
+        <div id="svStat"></div></div>
     </section>
 
     <section class="tab" id="t-sc">
@@ -206,6 +209,18 @@ function renderAll(){
   renderOv();renderTable();renderPj();renderFb();renderSt();if(S.sel)openDrawer(S.sel);
 }
 function hb(label,pct,val,mark){return `<div class="hb"><span>${label}</span><i><b style="width:${NP.clamp(pct,0,100)}%"></b>${mark!=null?`<u style="left:${mark}%"></u>`:''}</i><span>${val}</span></div>`;}
+function renderSurvey(R){
+  const S2=R.map(r=>r.survey).filter(Boolean),n=S2.length;$('#svBasis').textContent=`· 응답 ${n}명 / 접수 ${R.length}명`;
+  if(!n){$('#svStat').innerHTML='<p class="hint">아직 응답이 없습니다.</p>';return;}
+  const out=[];
+  NP.SURVEY.forEach(q=>{if(q.type==='text')return;
+    if(q.type==='scale'){const vs=S2.map(s=>+s[q.key]).filter(v=>v>=1&&v<=5),avg=vs.length?(vs.reduce((a,b)=>a+b,0)/vs.length):0,pos=vs.length?vs.filter(v=>v>=4).length/vs.length*100:0;
+      out.push(`<div class="sv-row"><b>${E(q.q)}</b><span>평균 <b>${avg.toFixed(2)}</b>/5 · 긍정(4~5) ${pos.toFixed(1)}% · ${vs.length}명</span></div>`);return;}
+    const cnt={};q.opts.forEach(o=>cnt[o]=0);S2.forEach(s=>{const v=s[q.key];(Array.isArray(v)?v:[v]).forEach(x=>{if(x in cnt)cnt[x]++;});});
+    out.push(`<div class="sv-row"><b>${E(q.q)}</b>${q.opts.map(o=>hb(o.length>26?o.slice(0,26)+'…':o,n?cnt[o]/n*100:0,`${cnt[o]}명 (${n?Math.round(cnt[o]/n*100):0}%)`)).join('')}</div>`);});
+  $('#svStat').innerHTML=out.join('');}
+$('#svCsv').addEventListener('click',()=>{const R=S.rows.filter(r=>r.survey);const head=['접수번호','접수시각'].concat(NP.SURVEY.map(q=>q.q));
+  exportCsv('NEXTPICK2026_참여설문.csv',[head].concat(R.map(r=>[r.id,r.ts].concat(NP.SURVEY.map(q=>{const v=r.survey[q.key];return Array.isArray(v)?v.join(', '):(v==null?'':v);})))));});
 function renderOv(){
   const R=S.rows,n=R.length,el=R.filter(r=>r.elig&&NP.isElig(r)).length,inel=R.filter(r=>r.elig&&!NP.isElig(r)).length,jd=R.filter(judged).length;
   const avg=jd?(R.filter(judged).reduce((s,r)=>s+r.aiAvg.total,0)/jd).toFixed(1):'-';
@@ -218,6 +233,7 @@ function renderOv(){
   $('#critBasis').textContent=basis==='ai'?`· AI 심사 ${src.length}건`:src.length?`· 데모 기준값 ${src.length}건`:'· AI 심사 결과를 가져오면 표시됩니다';
   $('#critAvg').innerHTML=NP.CRITERIA.map(c=>{const v=src.length?src.reduce((s,x)=>s+x[c.key],0)/src.length:0;return hb(c.short,v,v.toFixed(1)+'%',NP.BASELINE_2025.mean[c.key]);}).join('');
   const lec=R.filter(r=>(r.selfLectures||[]).length).length,con=R.filter(r=>r.selfConsult).length,ph=R.filter(r=>r.found&&r.found.photo).length,aq=R.filter(r=>r.found&&r.found.aiq).length;
+  renderSurvey(R);
   $('#bonusStat').innerHTML=[['특강 1개 이상 이수 (본인 체크)',lec],['입사서류 상담 (본인 체크)',con],['증명사진 첨부 (파일 확인)',ph],['AI 활용 문항 작성 (파일 확인)',aq]].map(([l,k])=>hb(l,n?k/n*100:0,`${k}명`)).join('');
 }
 function rowsFiltered(){const q=$('#q').value.trim().toLowerCase(),f=$('#flt').value,rk=ranked();
