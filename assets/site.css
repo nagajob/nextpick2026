@@ -477,3 +477,19 @@ section[id],[id^="help-"],#lookup,#bonus,#pre-questions{scroll-margin-top:72px}
 @media (max-width:760px){.aiq-ex span{display:block;min-width:0;margin:0 0 2px}.aiq-ex br{display:none}.aiq-ex br+span{margin-top:8px}}
 
 .eval label,.field label,.vid-toggle span{font-size:var(--t-sm)}
+
+/* 참여 설문 (submit 4단계) */
+.sv legend{font-weight:700;font-size:var(--t-base);line-height:1.5;margin-bottom:8px}
+.sv .req-mark{color:var(--red);margin-left:4px}
+.sv.bad legend{color:#B3192A}
+.sv-scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.sv-opt{display:block;cursor:pointer}
+.sv-opt input{position:absolute;opacity:0;width:0;height:0}
+.sv-opt span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border:1px solid var(--line);border-radius:6px;background:#fff;padding:6px 4px;text-align:center}
+.sv-opt span b{font-size:var(--t-md)}
+.sv-opt span small{font-size:var(--t-xs);color:var(--dim);line-height:1.2}
+.sv-opt input:checked+span{border-color:var(--accent);background:var(--accent);color:#fff}
+.sv-opt input:checked+span small{color:#C9D7F0}
+.sv-opt input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.sv-cap{display:none;margin:6px 0 0}
+@media (max-width:480px){.sv-scale{gap:5px}.sv-opt span small{display:none}.sv-opt span{min-height:48px}.sv-cap{display:block}}

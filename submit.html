@@ -52,8 +52,8 @@
 
     <form id="form" novalidate hidden>
       <div id="formBody">
-        <div class="wiz-top"><span class="k"><span data-deadline-short></span> 마감 <b data-dday style="color:var(--red)"></b></span><span class="k" id="wizPos">1 / 4</span></div>
-        <div class="wiz-bar" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="wiz-top"><span class="k"><span data-deadline-short></span> 마감 <b data-dday style="color:var(--red)"></b></span><span class="k" id="wizPos">1 / 5</span></div>
+        <div class="wiz-bar" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
         <p class="demo-note" id="demoNote" hidden><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>체험용 화면입니다. 여기서 제출해도 실제로 접수되지 않습니다.</p>
 
         <section class="wstep on" data-step="1" aria-label="1단계">
@@ -99,10 +99,17 @@
             <div class="field"><label class="req" for="f-company">지원 기업</label><input class="input" id="f-company" name="company" required><span class="err"></span></div>
             <div class="field"><label class="req" for="f-job">지원 분야(직무)</label><input class="input" id="f-job" name="job" required><span class="err"></span></div>
           </div>
-          <div class="wnav"><button type="button" class="btn" data-prev>이전</button><button type="button" class="btn btn-primary next" data-next>다음: 가점 확인·동의</button></div>
+          <div class="wnav"><button type="button" class="btn" data-prev>이전</button><button type="button" class="btn btn-primary next" data-next>다음: 참여 설문</button></div>
         </section>
 
         <section class="wstep" data-step="4" aria-label="4단계">
+          <h2>참여 설문</h2>
+          <p class="lead">경진대회 운영 결과 보고에만 집계해 씁니다. 심사에는 반영되지 않습니다. <span style="color:var(--red)">*</span> 표시는 필수입니다.</p>
+          <div id="survey"></div>
+          <div class="wnav"><button type="button" class="btn" data-prev>이전</button><button type="button" class="btn btn-primary next" data-next>다음: 가점 확인·동의</button></div>
+        </section>
+
+        <section class="wstep" data-step="5" aria-label="5단계">
           <h2>가점 확인과 동의</h2>
           <p class="lead">가점은 해당하는 것만 체크하세요. 담당자가 이수·상담 기록과 대조해 확정합니다. 증명사진과 5번 문항은 제출한 파일에서 확인합니다.</p>
           <fieldset class="fs"><legend>가점 해당 여부 (선택)</legend>
@@ -189,8 +196,8 @@ const sizeTxt=b=>b>=1048576?(b/1048576).toFixed(1)+'MB':Math.max(1,Math.round(b/
 function start(){if(started)return;started=true;NP.track('submit_start',{pos:mode});}
 
 /* 단계 이동 */
-function go(n){step=n;$$('.wstep').forEach(s=>s.classList.toggle('on',+s.dataset.step===n));$$('.wiz-bar i').forEach((i,k)=>i.classList.toggle('on',k<n));$('#wizPos').textContent=`${n} / 4`;
-  if(n===4)summary();const top=$('.wiz-top');top.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});const h=$(`.wstep[data-step="${n}"] h2`);h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}
+function go(n){step=n;$$('.wstep').forEach(s=>s.classList.toggle('on',+s.dataset.step===n));$$('.wiz-bar i').forEach((i,k)=>i.classList.toggle('on',k<n));$('#wizPos').textContent=`${n} / 5`;
+  if(n===5)summary();const top=$('.wiz-top');top.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});const h=$(`.wstep[data-step="${n}"] h2`);h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}
 document.addEventListener('click',e=>{if(e.target.closest('[data-prev]'))go(step-1);if(e.target.closest('[data-next]')&&validate(step))go(step+1);});
 function setMode(m){mode=m==='re'?'re':'new';const r=$(`input[name="mode"][value="${mode}"]`);if(r)r.checked=true;
   $('#reBox').hidden=mode!=='re';$('#sidField').hidden=mode==='re';$('#f-sid').required=mode!=='re';$('#submit').textContent=mode==='re'?'다시 제출하기':'제출하기';reqId=null;}
@@ -198,6 +205,14 @@ $$('input[name="mode"]',form).forEach(r=>r.addEventListener('change',()=>setMode
 if(location.hash==='#resubmit')setMode('re');else setMode('new');
 $('#f-college').innerHTML='<option value="">선택</option>'+NP.COLLEGES.map(c=>`<option>${E(c)}</option>`).join('');
 $('#selfLec').innerHTML=NP.LECTURES.map((l,i)=>`<label class="check"><input type="checkbox" name="selfLec" value="${E(l)}"><span>[H-MOOC ${i+1}] ${E(l)} 이수 <span class="chip amber">1점</span></span></label>`).join('');
+/* 참여 설문 (문항은 np-core.js SURVEY) */
+$('#survey').innerHTML=NP.SURVEY.map((q,i)=>{const nm='sv_'+q.key,req=q.req?'<span class="req-mark">*</span>':'',h=`<fieldset class="fs sv" data-key="${q.key}"><legend>${i+1}. ${E(q.q)}${req}</legend>`;
+  if(q.type==='scale')return h+`<div class="sv-scale">${[1,2,3,4,5].map(v=>`<label class="sv-opt"><input type="radio" name="${nm}" value="${v}"><span><b>${v}</b><small>${E(NP.SCALE_LABELS[v-1])}</small></span></label>`).join('')}</div><p class="sv-cap hint">1 = ${E(NP.SCALE_LABELS[0])} · 5 = ${E(NP.SCALE_LABELS[4])}</p><span class="err"></span></fieldset>`;
+  if(q.type==='one')return h+q.opts.map(o=>`<label class="check"><input type="radio" name="${nm}" value="${E(o)}"><span>${E(o)}</span></label>`).join('')+`<span class="err"></span></fieldset>`;
+  if(q.type==='multi')return h+q.opts.map(o=>`<label class="check"><input type="checkbox" name="${nm}" value="${E(o)}"><span>${E(o)}</span></label>`).join('')+`<span class="err"></span></fieldset>`;
+  return h+(q.long?`<textarea class="input" name="${nm}" rows="3" maxlength="500" placeholder="${E(q.ph||'')}"></textarea>`:`<input class="input" name="${nm}" maxlength="120" placeholder="${E(q.ph||'')}">`)+`<span class="err"></span></fieldset>`;}).join('');
+$('#survey').addEventListener('change',e=>{const fs=e.target.closest('.sv');if(fs){$('.err',fs).textContent='';fs.classList.remove('bad');}});
+function surveyCollect(){const fd=new FormData(form),o={};NP.SURVEY.forEach(q=>{const nm='sv_'+q.key;o[q.key]=q.type==='multi'?fd.getAll(nm):(fd.get(nm)||'').toString().trim();});return o;}
 const HINT=`HWP · HWPX 1개, ${MB}MB 이하`;$('#dropHint').textContent=HINT;
 
 /* 파일 */
@@ -217,7 +232,7 @@ fileSum();
 
 function collect(){const fd=new FormData(form),o={};['name','sid','college','dept','year','status','phone','email','company','job'].forEach(k=>o[k]=(fd.get(k)||'').toString().trim());
   if(mode==='re'){o.sid=$('#f-sid-re').value.trim();o.editId=$('#f-edit').value.trim().toUpperCase();}else o.editId='';
-  o.selfLectures=fd.getAll('selfLec');o.selfConsult=!!fd.get('selfConsult');o.agree=!!(fd.get('agree1')&&fd.get('agree2'));return o;}
+  o.selfLectures=fd.getAll('selfLec');o.selfConsult=!!fd.get('selfConsult');o.agree=!!(fd.get('agree1')&&fd.get('agree2'));o.survey=surveyCollect();return o;}
 function summary(){const o=collect();$('#sum').innerHTML=[['제출 방법',mode==='re'?`다시 제출 · ${E(o.editId)}`:'처음 제출'],['이름',o.name],['학번',o.sid],['소속',`${o.college} ${o.dept} ${o.year}학년 ${o.status==='유예'?'졸업유예':o.status}`],['연락처',`${o.phone} · ${o.email}`],['지원',`${o.company} · ${o.job}`]].map(([k,v])=>`<div><dt>${k}</dt><dd>${E(v)}</dd></div>`).join('');}
 function mark(el,m){const f=el.closest('.field'),er=f&&$('.err',f);if(er)er.textContent=m;el.setAttribute('aria-invalid','true');}
 function validate(n){const bad=[];const M=(el,m)=>{mark(el,m);bad.push(el);};
@@ -230,7 +245,8 @@ function validate(n){const bad=[];const M=(el,m)=>{mark(el,m);bad.push(el);};
     if(mode!=='re'&&sid.value.trim()&&!/^\d{8}$/.test(sid.value.trim()))M(sid,'학번 8자리 숫자를 입력해 주세요.');
     if(ph.value.trim()&&!/^01\d[- ]?\d{3,4}[- ]?\d{4}$/.test(ph.value.trim()))M(ph,'010-0000-0000 형식으로 입력해 주세요.');
     if(em.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim()))M(em,'이메일 주소를 확인해 주세요.');}
-  if(n===4){const ok=collect().agree;$('#agreeErr').textContent=ok?'':'두 항목 모두 동의해야 제출할 수 있습니다.';if(!ok)bad.push(form.elements.agree1.checked?form.elements.agree2:form.elements.agree1);}
+  if(n===4){const sv=surveyCollect();NP.SURVEY.forEach(q=>{if(!q.req)return;const v=sv[q.key];if(Array.isArray(v)?v.length:v)return;const fs=$(`.sv[data-key="${q.key}"]`);$('.err',fs).textContent=q.type==='multi'?'하나 이상 골라 주세요.':'답을 골라 주세요.';fs.classList.add('bad');bad.push($('input',fs));});}
+  if(n===5){const ok=collect().agree;$('#agreeErr').textContent=ok?'':'두 항목 모두 동의해야 제출할 수 있습니다.';if(!ok)bad.push(form.elements.agree1.checked?form.elements.agree2:form.elements.agree1);}
   if(!bad.length)return true;
   bad.sort((a,b)=>a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
   const first=bad[0],vis=first===inp?drop:first;vis.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});first.focus({preventScroll:true});NP.track('submit_error',{code:'required'});return false;}
@@ -239,7 +255,7 @@ function btnIdle(){const b=$('#submit');b.disabled=false;b.removeAttribute('aria
 form.addEventListener('submit',async e=>{e.preventDefault();if(sending)return;
   if(passed()){$('#form').hidden=true;$('#applyClosed').hidden=false;toast('접수가 마감되었습니다.');return;}
   $('#submitNote').hidden=true;
-  for(const n of [1,2,3,4]){if(!validate(n)){if(step!==n)go(n);return;}}
+  for(const n of [1,2,3,4,5]){if(!validate(n)){if(step!==n)go(n);return;}}
   sending=true;const b=$('#submit');b.disabled=true;b.setAttribute('aria-busy','true');b.textContent='파일을 보내는 중입니다… 창을 닫지 마세요';
   if(!reqId)reqId=newReq();const o=collect();
   try{const r=await NP.call('submit',{form:o,file:{name:file.name,data:await toB64(file)},reqId});showDone(r,o);NP.track(r.rev>1?'resubmit_success':'submit_success',{pos:mode});reqId=null;}

@@ -144,6 +144,24 @@
   ];
   const COLLEGES = ['공과대학', '정보기술대학', '건설환경디자인대학', '경상대학', '인문사회대학', '기타'];
 
+  /* 참여 설문 — 2025년 신청 구글폼의 문항·보기를 그대로 씀(결과보고 비교를 위해 문구를 바꾸지 않는다). 제출 4단계에서 응답, 서버 survey 열에 JSON 저장.
+     type: scale(1~5) / one(하나 고르기) / multi(여러 개) / text(주관식) */
+  const SURVEY = [
+    { key: 'applied', type: 'one', req: true, q: '2026년 실제로 입사지원을 하셨나요?', opts: ['네', '아니오', '2027년 상반기 지원예정'] },
+    { key: 'target', type: 'text', req: false, q: '지원하셨다면 "기업명/ 지원분야(직무)"를 작성해 주세요.', ph: '예: ○○전자/공정기술' },
+    { key: 'sat', type: 'scale', req: true, q: '프로그램의 전반적인 운영 및 진행에 만족하셨습니까?' },
+    { key: 'help', type: 'scale', req: true, q: '프로그램이 진로 설정 또는 취업 준비에 도움이 되었습니까?' },
+    { key: 'level', type: 'one', req: true, q: '본 경진대회 참여를 통해 본인의 입사서류(이력서·자기소개서) 완성도가 어느 정도 수준에 도달했다고 생각하십니까?',
+      opts: ['실제 기업 지원에 즉시 활용 가능한 수준이다', '일부 수정하면 실제 지원에 활용할 수 있는 수준이다', '기본 틀은 갖췄으나 보완이 더 필요하다', '아직 실전 활용은 어려운 수준이다', '아예 큰 변화가 없다'] },
+    { key: 'change', type: 'multi', req: true, q: '본 경진대회 참여 후, 귀하의 취업 준비 행동에 어떤 변화가 있었습니까? (중복 선택 가능)',
+      opts: ['실제 기업 채용 공고에 지원했다', '지원하려는 기업·직무를 구체화했다', '입사서류를 수정·보완했다', '면접 준비를 시작했다', '추가 취업 프로그램(특강, 상담 등)에 참여했다', '생성형 AI 등 취업 도구를 활용하기 시작했다', '아직 구체적인 변화는 없다'] },
+    { key: 'best', type: 'multi', req: true, q: '본 경진대회에서 본인에게 가장 큰 도움이 된 것은 무엇입니까? (중복 선택 가능)',
+      opts: ['실전과 유사한 경험으로 취업 준비 방향을 명확히 함', '서류 심사 기준을 통해 기업 관점을 이해하게 됨', '본인의 강점과 약점을 객관적으로 파악하게 됨', '경진대회 운영페이지의 tip이 실제 취업준비에 도움되는 부분이 많았다(AI프롬프트, 서류작성 등)', '생성형 AI 활용법을 배워 취업 준비 효율이 높아짐', '취업지원관과 상담으로 서류의 구체적 개선점을 알게 됨'] },
+    { key: 'rec', type: 'scale', req: true, q: '해당 프로그램을 주변인에게도 추천하시겠습니까?' },
+    { key: 'etc', type: 'text', req: false, q: '기타 자유의견(좋았던 점, 희망 시상품 등)', long: true }
+  ];
+  const SCALE_LABELS = ['전혀 아니다', '아니다', '보통이다', '그렇다', '매우 그렇다'];
+
   /* ───────── 3. 2025년 실제 심사 분포 (68명 · 심사위원 4명 평균, 익명 집계) ─────────
      출처: 2025 종합 평가표 '1차(심사1~4)' 시트. 득점률(%) = 득점 ÷ 배점 × 100 */
   const BASELINE_2025 = {
@@ -827,7 +845,7 @@ H. 다른 기업의 AI 활용 문항(1,000자 이상)에 쓸 때 늘릴 곳 2개
     throw new Error('알 수 없는 요청: ' + action);
   }
 
-  root.NP = { SURVEY_2025, REVIEWS, CONFIG, GUIDES, LINKS, CRITERIA2, PRE_QUESTIONS, EXP_TYPES, STARC, expFields, expDbRows, expDbTable, expDbPrompt, preQPrompt, mockJudgePrompt, parseNpScore, scoreCheck, fixOrder, writeCheck, CRITERIA, BONUS, LECTURES, QUESTIONS, SCHEDULE, PRIZES, COLLEGES, BASELINE_2025, PERSONAS, TOOLKIT, TIER_LABEL,
+  root.NP = { SURVEY, SCALE_LABELS, SURVEY_2025, REVIEWS, CONFIG, GUIDES, LINKS, CRITERIA2, PRE_QUESTIONS, EXP_TYPES, STARC, expFields, expDbRows, expDbTable, expDbPrompt, preQPrompt, mockJudgePrompt, parseNpScore, scoreCheck, fixOrder, writeCheck, CRITERIA, BONUS, LECTURES, QUESTIONS, SCHEDULE, PRIZES, COLLEGES, BASELINE_2025, PERSONAS, TOOLKIT, TIER_LABEL,
     analyze, suggestBonus, bonusSum, summarize,
     equalizerView, fieldFrom, quantiles, toSeg, isElig, basisScore, call, track, resetDemo, esc, maskName, charLen, clamp, hash, isDemo: () => !CONFIG.API_URL,
     /* 학생 접수 화면 상태: live(공식 서버 연결) · demo(체험, ?demo=1 또는 CONFIG.DEMO) · off(서버 미연결: 접수 준비 중) */
