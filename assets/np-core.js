@@ -6,7 +6,7 @@
 
   /* ───────── 1. 설정 (배포 시 여기만 고치면 됩니다) ───────── */
   const CONFIG = {
-    API_URL: '',                 // Google Apps Script 웹앱 URL. 비워두면 '데모 모드'(이 브라우저에만 저장)
+    API_URL: 'https://script.google.com/macros/s/AKfycbybDwZumydosK8R_odYdaTcsccqY4RaEUbRVUxr8wFSe-D-iV7oiHg9MBQWbEQCoeRYaQ/exec',                 // Google Apps Script 웹앱 URL. 비워두면 '데모 모드'(이 브라우저에만 저장)
     HERO_VIDEO: 'assets/hero.mp4',              // 캐릭터 영상 파일 경로. 예: 'assets/hero.mp4' (비워두면 CSS 모션 사용)
     HERO_VIDEO_MOBILE: 'assets/hero-mobile.mp4',       // 세로형(9:16) 영상. 없으면 HERO_VIDEO 사용
     /* 영상 위 HTML 스캔·PICK 오버레이. v0.3.6부터 스캔·충돌·PICK이 영상 안에 그려져 있어 끔(null).
