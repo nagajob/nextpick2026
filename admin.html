@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>NEXT PICK 2026 관리자 대시보드</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23040817'/%3E%3Cpath d='M14 46V18h7l12 17V18h7v28h-7L21 29v17z' fill='%2322D3EE'/%3E%3Ccircle cx='50' cy='22' r='5' fill='%23FF3B4E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/np.css">
+<style>
+body{font-size:15px}
+.top{position:sticky;top:0;z-index:50;background:rgba(4,8,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:14px;height:58px;padding:0 20px}
+.brand{font-family:var(--f-display);transform:skewX(-8deg);font-size:17px;white-space:nowrap}.brand b{color:var(--red);font-weight:400}
+.tabs{display:flex;gap:2px;overflow-x:auto;padding:0 20px;border-bottom:1px solid var(--line);background:var(--bg-2);position:sticky;top:58px;z-index:40}
+.tabs button{all:unset;cursor:pointer;padding:13px 16px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;font-size:14.5px}
+.tabs button:hover{color:#fff}.tabs button[aria-selected="true"]{color:var(--cyan);border-color:var(--cyan)}
+.tabs button:focus-visible{outline:2px solid var(--cyan);outline-offset:-3px}
+.page{padding:22px 20px 80px;max-width:1500px;margin:0 auto}
+.tab{display:none}.tab.cur{display:block}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.kpi{padding:16px}.kpi b{display:block;font-family:var(--f-data);font-size:30px;line-height:1.1}.kpi span{font-size:13px;color:var(--muted)}.kpi small{font-size:14px;color:var(--dim);font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.panel h3{font-size:16px;margin-bottom:12px}.panel{padding:18px}
+.hb{display:grid;grid-template-columns:130px 1fr 54px;gap:10px;align-items:center;font-size:13.5px;margin-bottom:8px}
+.hb i{display:block;height:10px;border-radius:5px;background:rgba(96,165,250,.14);position:relative;overflow:hidden}
+.hb i b{position:absolute;inset:0 auto 0 0;background:var(--cyan);border-radius:5px}
+.hb i u{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff}
+.hb span:last-child{text-align:right;font-family:var(--f-data)}
+.days{display:flex;align-items:flex-end;gap:6px;height:130px;padding-top:8px}
+.days div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:11px;color:var(--dim);font-family:var(--f-data);min-width:0}
+.days i{display:block;width:100%;max-width:38px;background:linear-gradient(180deg,var(--cyan),var(--blue-deep));border-radius:3px 3px 0 0;min-height:2px}
+.bar-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar-tools .input,.bar-tools .select{min-height:38px;width:auto}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:var(--r);max-height:68vh}
+.tbl{font-size:13.5px}.tbl thead th{position:sticky;top:0;background:#0B1634;z-index:1}
+.tbl tbody tr{cursor:pointer}.tbl tbody tr:hover{background:rgba(34,211,238,.06)}.tbl tbody tr.sel{background:rgba(34,211,238,.12)}
+.tbl td{white-space:nowrap}.tbl td.wrapc{white-space:normal;min-width:150px}
+.progress{height:8px;background:rgba(96,165,250,.14);border-radius:4px;overflow:hidden;flex:1;min-width:120px}.progress b{display:block;height:100%;width:0;background:var(--cyan);transition:width .3s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(720px,100%);background:#081029;border-left:1px solid var(--line-strong);z-index:80;transform:translateX(102%);transition:transform var(--t) var(--ease);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.5)}
+.drawer.on{transform:none}
+.dr-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dr-b{overflow:auto;padding:18px;display:grid;gap:16px}
+.dr-b h4{font-size:14px;letter-spacing:.04em;color:var(--cyan);margin-bottom:8px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px;font-size:13.5px}.kv span{color:var(--dim);display:block;font-size:11.5px}
+.sc{width:100%;border-collapse:collapse;font-size:13.5px}.sc th,.sc td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;font-family:var(--f-data)}.sc th:first-child,.sc td:first-child{text-align:left;font-family:var(--f-body)}
+.cm{font-size:13.5px;border-left:3px solid var(--c);padding:6px 10px;background:rgba(4,8,23,.5);border-radius:0 6px 6px 0;margin-bottom:6px}.cm b{color:var(--c)}
+.essay{white-space:pre-wrap;font-size:13.5px;line-height:1.7;background:rgba(4,8,23,.6);border:1px solid var(--line);border-radius:8px;padding:10px 12px;max-height:220px;overflow:auto;color:#D5E2FA}
+pre.code{white-space:pre-wrap;font:12.5px/1.6 var(--f-body);background:rgba(4,8,23,.75);border:1px solid var(--line);border-radius:8px;padding:12px;max-height:420px;overflow:auto;color:#C5D5F2;margin:0}
+.gate{min-height:100vh;display:grid;place-items:center;padding:20px}
+.gate .panel{width:min(420px,100%);padding:28px}
+.pj{border-top:3px solid var(--c)}.pj .code{font-family:var(--f-data);font-weight:700;letter-spacing:.14em;font-size:12px;color:var(--c)}
+.pj dl{display:grid;gap:8px;font-size:13.5px;margin:10px 0 0}.pj dt{font-size:11.5px;font-weight:700;color:var(--c)}.pj dd{margin:2px 0 0;color:#D5E2FA}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.two,.three{grid-template-columns:1fr}.kv{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></symbol>
+<symbol id="i-ref" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+</defs></svg>
+
+<div class="gate" id="gate">
+  <form class="panel hud" id="login">
+    <p class="eyebrow">Admin console</p>
+    <h1 style="font-family:var(--f-kr-display);font-weight:400;font-size:28px;margin:8px 0 6px">NEXT PICK 2026 관리자</h1>
+    <p class="hint" id="gateHint">관리자 키를 입력하세요.</p>
+    <div class="field" style="margin-top:16px"><label for="key">관리자 키</label><input class="input" id="key" type="password" autocomplete="current-password" required></div>
+    <p class="err" id="loginErr" role="alert" style="margin-top:6px"></p>
+    <button class="btn btn-primary btn-block" style="margin-top:14px">들어가기</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <div class="top"><div class="top-in">
+    <span class="brand">NEXT PICK <b>2026</b></span><span class="chip" id="modeChip"></span><span class="chip" id="llmChip"></span>
+    <span style="margin-left:auto;display:flex;gap:8px;align-items:center">
+      <label class="sw" style="font-size:13px;color:var(--muted)"><input type="checkbox" id="mask" checked style="accent-color:var(--cyan);width:18px;height:18px">이름 가리기</label>
+      <button class="btn btn-sm" id="refresh"><svg class="icon"><use href="#i-ref"/></svg>새로고침</button>
+      <a class="btn btn-sm btn-ghost" href="index.html">랜딩페이지</a>
+    </span>
+  </div></div>
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" aria-selected="true" data-t="ov">접수 현황</button><button role="tab" aria-selected="false" data-t="sc">1차 서류심사</button><button role="tab" aria-selected="false" data-t="pj">심사 페르소나</button><button role="tab" aria-selected="false" data-t="fb">결과·피드백 발송</button><button role="tab" aria-selected="false" data-t="st">설정</button>
+  </div>
+  <div class="page">
+    <section class="tab cur" id="t-ov">
+      <div class="kpis" id="kpis"></div>
+      <div class="two">
+        <div class="panel"><h3>일자별 접수</h3><div class="days" id="days"></div></div>
+        <div class="panel"><h3>단과대학별 참여 <span class="hint" style="font-weight:400">· 흰 선 = 2025년 비율</span></h3><div id="colleges"></div></div>
+      </div>
+      <div class="two">
+        <div class="panel"><h3>항목별 평균 득점률 <span class="hint" style="font-weight:400" id="critBasis"></span></h3><div id="critAvg"></div><p class="hint" style="margin-top:8px">흰 선 = 2025년 68명 평균 득점률</p></div>
+        <div class="panel"><h3>가점 현황</h3><div id="bonusStat"></div></div>
+      </div>
+    </section>
+
+    <section class="tab" id="t-sc">
+      <div class="bar-tools">
+        <button class="btn btn-sm" id="autoElig">적격 자동 점검</button>
+        <button class="btn btn-sm" id="openImp" style="border-color:var(--red)"><svg class="icon"><use href="#i-dl"/></svg>심사 결과 가져오기</button>
+        <button class="btn btn-sm btn-ghost" id="runAi" hidden><svg class="icon"><use href="#i-play"/></svg><span>데모 채점 실행</span></button>
+        <button class="btn btn-sm btn-ghost" id="stopAi" hidden>중지</button>
+        <div class="progress" id="prog" hidden><b></b></div><span class="hint" id="progTxt"></span>
+        <span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
+          <input class="input" id="q" placeholder="이름·학과·기업 검색" aria-label="검색">
+          <select class="select" id="flt" aria-label="상태 필터"><option value="">전체</option><option value="todo">미심사</option><option value="done">심사 완료</option><option value="review">사람 확인(최대 5명)</option><option value="inel">부적격</option><option value="fin">본선</option></select>
+          <button class="btn btn-sm btn-ghost" id="csv"><svg class="icon"><use href="#i-dl"/></svg>CSV</button>
+        </span>
+      </div>
+      <div class="panel" id="impBox" hidden style="margin-bottom:12px">
+        <h3>일괄 AI 심사 결과 가져오기</h3>
+        <p class="hint" style="margin-bottom:8px">마감 뒤 「출품작」 폴더를 대상으로 페르소나 4인 심사를 돌려 받은 결과(JSON)를 붙여넣으세요. 접수번호가 일치하는 출품작에 점수·코멘트·양식 점검 결과가 한꺼번에 들어갑니다. 진행 방법은 docs/1차심사_일괄진행가이드.md에 있습니다.</p>
+        <textarea class="textarea" id="impText" style="min-height:120px" placeholder='[{"id":"NP26-0001","judges":[{"id":"J1","scores":{"job":24,"exp":22,"edge":11,"logic":12,"vision":8},"strength":"…","weakness":"…","evidence":"…"}],"found":{"photo":true,"aiq":true,"format":true}}]' aria-label="심사 결과 JSON"></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-sm" id="impApply">가져오기</button><button class="btn btn-sm btn-ghost" id="impClose">닫기</button><span class="hint" id="impMsg" style="align-self:center"></span></div>
+      </div>
+      <div class="tw"><table class="tbl" id="tbl"><thead><tr><th class="n">순위</th><th>접수번호</th><th>이름</th><th>학과</th><th>지원 기업 / 직무</th><th>적격</th><th class="n" title="밸런서">J1</th><th class="n" title="성과 헌터">J2</th><th class="n" title="문서 감별사">J3</th><th class="n" title="핏 스카우터">J4</th><th class="n">평균</th><th class="n">가점</th><th class="n">합계</th><th>결과</th></tr></thead><tbody></tbody></table></div>
+      <p class="hint" style="margin-top:8px" id="scNote"></p>
+    </section>
+
+    <section class="tab" id="t-pj">
+      <p class="lead" style="margin:0 0 16px;font-size:15px;max-width:90ch">페르소나 4명은 2025년 대회 1차 서류심사에서 심사위원 4명이 68명에게 준 항목별 점수(총 1,360개)를 분석해 만들었습니다. 각 심사위원이 4인 평균보다 어느 항목을 후하게 또는 엄격하게 채점했는지를 그대로 성향으로 옮기고, 올해 평가항목 5개와 배점을 적용했습니다.</p>
+      <div class="two" id="pjCards" style="margin-top:0"></div>
+      <div class="two">
+        <div class="panel"><h3>눈높이 기준: 2025년 득점률 분포 (68명, 4인 평균)</h3><div class="tw" style="max-height:none"><table class="tbl" id="baseTbl"></table></div></div>
+        <div class="panel"><h3>AI 심사 시스템 프롬프트 <button class="btn btn-sm" id="copySys" style="float:right"><svg class="icon"><use href="#i-copy"/></svg>복사</button></h3><pre class="code" id="sysPrompt"></pre></div>
+      </div>
+    </section>
+
+    <section class="tab" id="t-fb">
+      <div class="bar-tools">
+        <span class="chip cyan" id="fbCount"></span>
+        <select class="select" id="fbFlt" aria-label="대상"><option value="out">본선 미진출자</option><option value="fin">본선 진출자</option><option value="all">전체 참여자</option><option value="inel">서류 부적격자 (사유 안내)</option></select>
+        <button class="btn btn-sm" id="fbCsv"><svg class="icon"><use href="#i-dl"/></svg>발송용 CSV (이름·연락처·이메일·안내문)</button>
+        <span class="hint">메일 머지나 문자 발송 도구에 그대로 넣을 수 있습니다.</span>
+      </div>
+      <div class="two" style="margin-top:0;grid-template-columns:minmax(280px,.8fr) 1.2fr">
+        <div class="tw"><table class="tbl" id="fbTbl"><thead><tr><th class="n">순위</th><th>접수번호</th><th>이름</th><th class="n">합계</th><th>결과</th></tr></thead><tbody></tbody></table></div>
+        <div class="panel"><h3><span id="fbWho">대상을 선택하세요</span> <button class="btn btn-sm" id="fbCopy" style="float:right" disabled><svg class="icon"><use href="#i-copy"/></svg>안내문 + 프롬프트 복사</button></h3><pre class="code" id="fbPrev" style="max-height:62vh">왼쪽 목록에서 참여자를 선택하면 개인별 안내문과 컨설팅 프롬프트가 만들어집니다.</pre></div>
+      </div>
+    </section>
+
+    <section class="tab" id="t-st">
+      <div class="two" style="margin-top:0">
+        <div class="panel"><h3>운영 메모</h3><ul style="margin:0;padding-left:18px;font-size:14px;color:#D5E2FA;display:grid;gap:6px"><li>랜딩페이지의 ‘내 위치 점검’은 학생 브라우저 안에서만 계산하며 서버에 저장하지 않습니다. 2025년 분포와 분석 규칙은 assets/np-core.js에 있습니다.</li><li>심사 시스템 프롬프트, 페르소나 채점 규칙, 결과 안내문은 assets/np-admin.js에 있으며 이 대시보드에서만 불러옵니다.</li><li>출품작 파일은 구글 드라이브 NEXTPICK2026_DB › 출품작 폴더에 「접수번호_학과_학번_이름」으로 저장됩니다.</li><li>다시 제출한 경우 이전 파일은 ‘(이전 제출본)’으로 이름만 바뀌고, 심사 결과는 초기화됩니다.</li></ul></div>
+        <div class="panel"><h3>연결 상태</h3><div id="conn" style="font-size:14px;display:grid;gap:8px"></div>
+          <button class="btn btn-sm btn-ghost" id="resetDemo" style="margin-top:14px" hidden>데모 데이터 초기화</button></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer" aria-label="출품작 상세" aria-hidden="true">
+  <div class="dr-h"><div><b id="drId" class="num" style="font-size:18px"></b> <span id="drName" style="margin-left:8px"></span></div>
+    <div style="display:flex;gap:8px"><button class="btn btn-sm" id="drJudge"><svg class="icon"><use href="#i-play"/></svg>AI 심사</button><button class="btn btn-sm btn-ghost" id="drClose" aria-label="닫기"><svg class="icon"><use href="#i-x"/></svg></button></div></div>
+  <div class="dr-b" id="drBody"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/np-core.js"></script>
+<script src="assets/np-admin.js"></script>
+<script>
+(function(){
+'use strict';
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>Array.from((r||document).querySelectorAll(s)),E=NP.esc;
+const S={key:'',rows:[],config:{},llm:false,demo:true,sel:null,fbSel:null,stop:false,running:false};
+const RESERVE=3; // 예비 본선 진출자 수 (가정값)
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600);}
+async function copy(text){try{await navigator.clipboard.writeText(text);return true;}catch(e){const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){ }ta.remove();return ok;}}
+const nm=r=>$('#mask').checked?NP.maskName(r.name):r.name;
+const judged=r=>!!(r.ai&&r.ai.length);
+const bonusOf=r=>NP.bonusSum(r.bonus||NP.suggestBonus(r));
+const totalOf=r=>judged(r)?Math.round((r.aiAvg.total+bonusOf(r))*100)/100:null;
+const TIE_EPS=0.005,REVIEW_MAX=5; // 합계가 같을 때만 정량 우선으로 가림(0.01점 단위로 같으면 동점), 사람 확인은 최대 5명
+function specKey(r){const s=r.spec||{},a=r.aiAvg||{};return [Number(s.career)||0,Number(s.cert)||0,Number(s.lang)||0,Number(s.gpa)||0,a.exp||0,a.job||0,a.total||0];}
+function bySpec(a,b){const x=specKey(a),y=specKey(b);for(let i=0;i<x.length;i++){if(y[i]!==x[i])return y[i]-x[i];}return String(a.firstTs||a.ts||'').localeCompare(String(b.firstTs||b.ts||''))||a.id.localeCompare(b.id);}
+function ranked(){const base=S.rows.filter(r=>NP.isElig(r)&&judged(r)).sort((a,b)=>totalOf(b)-totalOf(a)||b.aiAvg.total-a.aiAvg.total);
+  const list=[];for(let i=0;i<base.length;){let j=i+1;while(j<base.length&&totalOf(base[i])-totalOf(base[j])<TIE_EPS)j++;const g=base.slice(i,j);if(g.length>1)g.sort(bySpec);list.push(...g);i=j;}
+  const map={};list.forEach((r,i)=>map[r.id]={rank:i+1,res:i<NP.CONFIG.FINALISTS?'본선':i<NP.CONFIG.FINALISTS+RESERVE?'예비':'미진출',tie:false,review:false});
+  const F=NP.CONFIG.FINALISTS;if(list.length>F){const line=(totalOf(list[F-1])+totalOf(list[F]))/2;
+    list.forEach((r,i)=>{if(i>0&&Math.abs(totalOf(list[i-1])-totalOf(r))<TIE_EPS||i<list.length-1&&Math.abs(totalOf(r)-totalOf(list[i+1]))<TIE_EPS)map[r.id].tie=true;});
+    list.map((r,i)=>({r,i,d:Math.abs(totalOf(r)-line)})).filter(x=>x.i>=F-5&&x.i<F+5).sort((a,b)=>a.d-b.d).slice(0,REVIEW_MAX).forEach(x=>map[x.r.id].review=true);}
+  return map;}
+function autoElig(r){const docs=!!(r.file&&r.file.name),fmt=!(r.found&&r.found.format===false);return{docs,format:fmt,qual:['재학','휴학','유예'].includes(r.status),note:[!docs?'출품작 파일 없음':'',!fmt?(r.found.formatNote||'양식·분량 미준수'):''].filter(Boolean).join(' / '),auto:true};}
+
+/* ── 로그인 ── */
+if(NP.isDemo())$('#gateHint').textContent='데모 모드입니다. 아무 값이나 입력하면 예시 데이터로 들어갑니다.';
+$('#login').addEventListener('submit',async e=>{e.preventDefault();S.key=$('#key').value.trim();$('#loginErr').textContent='';try{await load();$('#gate').hidden=true;$('#app').hidden=false;}catch(x){$('#loginErr').textContent=x.message;}});
+async function load(){const r=await NP.call('adminList',{key:S.key});S.rows=r.rows;S.config=r.config||{};S.llm=!!r.llm;S.demo=!!r.demo;renderAll();}
+$('#refresh').addEventListener('click',()=>load().then(()=>toast('새로 불러왔습니다.')).catch(x=>toast(x.message)));
+$('#mask').addEventListener('change',renderAll);
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.tab').forEach(t=>t.classList.toggle('cur',t.id==='t-'+b.dataset.t));});
+async function patch(r,p){Object.assign(r,p);await NP.call('adminUpdate',{key:S.key,id:r.id,patch:p});}
+
+/* ── 렌더 ── */
+function renderAll(){
+  $('#modeChip').textContent=S.demo?'데모 모드 (예시 데이터)':'운영 모드 · Google Drive 연결';$('#modeChip').className='chip '+(S.demo?'amber':'green');
+  $('#llmChip').textContent=S.demo?'AI 심사: 데모 채점':'AI 심사: 일괄 결과 가져오기';$('#llmChip').className='chip';$('#runAi').hidden=!S.demo;$('#drJudge').hidden=!S.demo;
+  renderOv();renderTable();renderPj();renderFb();renderSt();if(S.sel)openDrawer(S.sel);
+}
+function hb(label,pct,val,mark){return `<div class="hb"><span>${label}</span><i><b style="width:${NP.clamp(pct,0,100)}%"></b>${mark!=null?`<u style="left:${mark}%"></u>`:''}</i><span>${val}</span></div>`;}
+function renderOv(){
+  const R=S.rows,n=R.length,el=R.filter(r=>r.elig&&NP.isElig(r)).length,inel=R.filter(r=>r.elig&&!NP.isElig(r)).length,jd=R.filter(judged).length;
+  const avg=jd?(R.filter(judged).reduce((s,r)=>s+r.aiAvg.total,0)/jd).toFixed(1):'-';
+  $('#kpis').innerHTML=[[`${n}<small> / ${NP.CONFIG.TARGET}명</small>`,'접수'],[`${el}<small>건</small>`,'적격 확정'],[`${inel}<small>건</small>`,'부적격'],[`${jd}<small> / ${n-inel}</small>`,'AI 심사 완료'],[`${avg}<small>점</small>`,'심사 평균 (가점 제외)']].map(([b,s])=>`<div class="panel hud kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+  const byDay={};R.forEach(r=>{const d=(r.ts||'').slice(5,10);byDay[d]=(byDay[d]||0)+1;});const ds=Object.keys(byDay).sort(),mx=Math.max(1,...Object.values(byDay));
+  $('#days').innerHTML=ds.map(d=>`<div><span>${byDay[d]}</span><i style="height:${Math.round(byDay[d]/mx*86)}px"></i><span>${d.replace('-','.')}</span></div>`).join('')||'<p class="hint">접수 내역이 없습니다.</p>';
+  const c25={'공과대학':28.6,'정보기술대학':25.7,'건설환경디자인대학':20.0,'경상대학':14.3,'인문사회대학':11.4};
+  $('#colleges').innerHTML=NP.COLLEGES.map(c=>{const k=R.filter(r=>r.college===c).length;return hb(c,n?k/n*100*2.2:0,`${k}명`,c25[c]!=null?c25[c]*2.2:null);}).join('');
+  const basis=jd>=5?'ai':'pre',src=basis==='ai'?R.filter(judged).map(r=>r.aiAvg):R.map(r=>r.pre).filter(Boolean);
+  $('#critBasis').textContent=basis==='ai'?`· AI 심사 ${src.length}건`:src.length?`· 데모 기준값 ${src.length}건`:'· AI 심사 결과를 가져오면 표시됩니다';
+  $('#critAvg').innerHTML=NP.CRITERIA.map(c=>{const v=src.length?src.reduce((s,x)=>s+x[c.key],0)/src.length:0;return hb(c.short,v,v.toFixed(1)+'%',NP.BASELINE_2025.mean[c.key]);}).join('');
+  const lec=R.filter(r=>(r.selfLectures||[]).length).length,con=R.filter(r=>r.selfConsult).length,ph=R.filter(r=>r.found&&r.found.photo).length,aq=R.filter(r=>r.found&&r.found.aiq).length;
+  $('#bonusStat').innerHTML=[['특강 1개 이상 이수 (본인 체크)',lec],['입사서류 상담 (본인 체크)',con],['증명사진 첨부 (파일 확인)',ph],['AI 활용 문항 작성 (파일 확인)',aq]].map(([l,k])=>hb(l,n?k/n*100:0,`${k}명`)).join('');
+}
+function rowsFiltered(){const q=$('#q').value.trim().toLowerCase(),f=$('#flt').value,rk=ranked();
+  return S.rows.filter(r=>{if(q&&!(r.name+r.dept+r.company+r.job+r.id).toLowerCase().includes(q))return false;
+    if(f==='todo')return NP.isElig(r)&&!judged(r);if(f==='done')return judged(r);if(f==='inel')return !NP.isElig(r);if(f==='fin')return rk[r.id]&&rk[r.id].res==='본선';if(f==='review')return rk[r.id]&&rk[r.id].review;return true;})
+    .sort((a,b)=>((rk[a.id]||{}).rank||999)-((rk[b.id]||{}).rank||999)||a.id.localeCompare(b.id));}
+function renderTable(){const rk=ranked();
+  $('#tbl tbody').innerHTML=rowsFiltered().map(r=>{const k=rk[r.id],j=id=>{const x=(r.ai||[]).find(a=>a.id===id);return x?x.total:'-';},ok=NP.isElig(r);
+    const eg=!r.elig?'<span class="chip">미확인</span>':ok?'<span class="chip green">적격</span>':'<span class="chip red">부적격</span>';
+    const res=!ok?'<span class="chip red">제외</span>':!k?'<span class="chip">심사 전</span>':k.res==='본선'?'<span class="chip cyan">본선</span>':k.res==='예비'?'<span class="chip amber">예비</span>':'<span class="chip">미진출</span>'+(k&&k.review?' <span class="chip red" title="본선 경계에 가장 가까운 5명 — 담당자가 직접 읽고 확정">사람 확인</span>':'')+(k&&k.tie?' <span class="chip" title="합계 동점 — 관련 경력→취득 자격증→어학→학점→경험 점수→직무 점수→기본점수→먼저 접수한 순으로 정렬">동점·정량 비교</span>':'');
+    return `<tr data-id="${r.id}" tabindex="0" class="${S.sel===r.id?'sel':''}"><td class="n">${k?k.rank:'-'}</td><td class="num">${r.id}</td><td>${E(nm(r))}</td><td>${E(r.dept)}</td><td class="wrapc">${E(r.company)} / ${E(r.job)}</td><td>${eg}</td>${NP.PERSONAS.map(p=>`<td class="n">${j(p.id)}</td>`).join('')}<td class="n">${judged(r)?r.aiAvg.total.toFixed(2):'-'}</td><td class="n">${r.bonus?bonusOf(r):`<span style="color:var(--dim)">${bonusOf(r)}?</span>`}</td><td class="n"><b>${totalOf(r)!=null?totalOf(r).toFixed(2):'-'}</b></td><td>${res}</td></tr>`;}).join('')||'<tr><td colspan="14" style="text-align:center;color:var(--dim);padding:28px">조건에 맞는 출품작이 없습니다.</td></tr>';
+  const modes=new Set(S.rows.filter(judged).map(r=>r.ai[0].mode));
+  $('#scNote').textContent=`합계 = 페르소나 4인 평균(100점) + 가점(10점). 상위 ${NP.CONFIG.FINALISTS}명 본선, 다음 ${RESERVE}명 예비. 가점에 ‘?’가 붙은 값은 자기신고 기준 미확정치입니다. 합계가 같으면 관련 경력 → 취득 자격증 → 어학 → 학점 → 경험 점수 → 직무 점수 → 기본점수 → 먼저 접수한 순으로 정해 같은 순위가 나오지 않습니다. 20위 경계에 가장 가까운 5명에 ‘사람 확인’을 붙입니다. 현재 합계 동점: ${Object.values(rk).filter(x=>x.tie).length}명.`+(modes.has('demo')?' ※ 현재 점수에는 규칙 기반 데모 채점이 포함되어 있어 실제 심사에 사용할 수 없습니다.':'');}
+$('#q').addEventListener('input',renderTable);$('#flt').addEventListener('change',renderTable);
+$('#tbl').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)openDrawer(tr.dataset.id);});
+$('#tbl').addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('tr[data-id]');if(tr)openDrawer(tr.dataset.id);}});
+
+/* ── 상세 ── */
+function openDrawer(id){const r=S.rows.find(x=>x.id===id);if(!r)return;S.sel=id;$$('#tbl tr').forEach(t=>t.classList.toggle('sel',t.dataset.id===id));
+  const el=r.elig||autoElig(r),b=r.bonus||NP.suggestBonus(r),rk=ranked()[id];
+  $('#drId').textContent=r.id;$('#drName').textContent=`${nm(r)} · ${r.dept} ${r.year}학년(${r.status})`;
+  const ai=r.ai||[];
+  $('#drBody').innerHTML=`
+  <div><h4>지원 정보</h4><div class="kv"><div><span>지원 기업</span>${E(r.company)}</div><div><span>지원 직무</span>${E(r.job)}</div><div><span>접수 시각</span>${E((r.ts||'').slice(0,16).replace('T',' '))}</div><div><span>연락처</span>${$('#mask').checked?'가림':E(r.phone)}</div><div><span>이메일</span>${$('#mask').checked?'가림':E(r.email)}</div><div><span>현재 결과</span>${rk?`${rk.rank}위 · ${rk.res}`:'심사 전'}</div></div>
+    <p style="margin-top:10px;font-size:13.5px"><span style="color:var(--dim)">출품작 파일</span> ${r.file&&r.file.url?`<a href="${E(r.file.url)}" target="_blank" rel="noopener">${E(r.file.name)}</a>`:E(r.file&&r.file.name||'없음')}</p></div>
+  <div><h4>① 서류 적격 여부 ${r.elig?'':'<span class="chip amber">자동 점검 제안 · 저장 전</span>'}</h4>
+    <label class="check"><input type="checkbox" data-el="docs" ${el.docs?'checked':''}>제출서류 준수 — 이력서, 자기소개서 등 필수 서류를 모두 제출</label>
+    <label class="check"><input type="checkbox" data-el="format" ${el.format?'checked':''}>기본양식 준수 — 지정된 분량·양식 ${r.found?(r.found.format===false?'<span class="chip red">일괄 심사에서 미준수 확인</span>':'<span class="chip green">일괄 심사에서 확인</span>'):'<span class="chip">파일 확인 전</span>'}</label>
+    <label class="check"><input type="checkbox" data-el="qual" ${el.qual?'checked':''}>참가자격 충족 — ${E(r.status)} · 학번 ${$('#mask').checked?'가림':E(r.sid)}</label>
+    <input class="input" data-el="note" placeholder="부적합 사유 메모" value="${E(el.note||'')}" aria-label="부적합 사유"></div>
+  <div><h4>② AI 심사 페르소나 평가 (기본항목 100점)</h4>${ai.length?`<table class="sc"><tr><th>항목</th>${NP.PERSONAS.map(p=>`<th style="color:${p.color}" title="${p.nick}">${p.code}</th>`).join('')}<th>평균</th></tr>
+    ${NP.CRITERIA.map(c=>`<tr><td>${c.short} <span style="color:var(--dim)">/${c.max}</span></td>${NP.PERSONAS.map(p=>{const x=ai.find(a=>a.id===p.id);return `<td>${x?x.scores[c.key]:'-'}</td>`;}).join('')}<td><b>${(r.aiAvg[c.key]*c.max/100).toFixed(1)}</b></td></tr>`).join('')}
+    <tr><td><b>합계</b></td>${NP.PERSONAS.map(p=>{const x=ai.find(a=>a.id===p.id);return `<td><b>${x?x.total:'-'}</b></td>`;}).join('')}<td><b style="color:var(--cyan)">${r.aiAvg.total.toFixed(2)}</b></td></tr></table>
+    ${r.spec?`<p class="hint" style="margin-top:8px">정량 비교값 — 관련 경력 ${E(r.spec.career??0)}개월 · 취득 자격증 ${E(r.spec.cert??0)}개 · 어학 ${E(r.spec.lang??0)}등급 · 학점 ${E(r.spec.gpa??'-')}${r.spec.note?` (${E(r.spec.note)})`:''}</p>`:''}
+    ${(r.verify&&r.verify.length)?`<div class="cm" style="--c:var(--amber,#9A5B00);margin-top:10px"><b>담당자 확인 필요 — 자기소개서의 핵심 경험과 이력서 대조</b>${r.verify.map(v=>`<br>${v.resume?'○':'✕'} ${E(v.claim||'')}${v.note?` <span style="color:var(--dim)">(${E(v.note)})</span>`:''}`).join('')}<br><span style="color:var(--dim)">✕는 이력서에 없는 경험입니다. 실제 활동 여부를 알고 계시면 점수에 반영하세요.</span></div>`:''}
+    <div style="margin-top:10px">${ai.map(a=>{const p=NP.PERSONAS.find(x=>x.id===a.id)||{};return `<div class="cm" style="--c:${p.color}"><b>${p.nick}</b> ${a.mode==='demo'?'<span class="chip amber">데모 채점</span>':''}<br>+ ${E(a.strength)}<br>− ${E(a.weakness)}${a.evidence?`<br><span style="color:var(--dim)">근거: ${E(a.evidence)}</span>`:''}</div>`;}).join('')}</div>`:'<p class="hint">아직 심사하지 않았습니다. 목록 위의 ‘심사 결과 가져오기’로 일괄 반영하거나, 아래에 이 출품작의 결과만 붙여넣을 수 있습니다.</p>'}
+    <details style="margin-top:8px"><summary style="cursor:pointer;color:var(--muted);font-size:13.5px;min-height:32px">이 출품작의 심사 결과만 붙여넣기</summary>
+      <textarea class="textarea" data-el="paste" style="min-height:90px;margin-top:8px" placeholder='{"judges":[...]}' aria-label="AI 응답 JSON"></textarea>
+      <button class="btn btn-sm" data-act="applyPaste" style="margin-top:8px">붙여넣은 결과 반영</button></details></div>
+  <div><h4>③ 가점 (최대 10점) ${r.bonus?'':'<span class="chip amber">체크리스트 기준 제안 · 저장 전</span>'}</h4>
+    <div class="grid g4 keep2">${NP.BONUS.map(x=>`<div class="field"><label for="bn-${x.key}" style="font-size:12.5px">${x.name.replace('대학일자리본부 ','')}</label><input class="input" id="bn-${x.key}" data-bn="${x.key}" type="number" min="0" max="${x.max}" step="${x.key==='lecture'?1:x.max}" value="${b[x.key]||0}"><span class="hint">최대 ${x.max}점</span></div>`).join('')}</div>
+    <p class="hint" style="margin-top:6px">본인 체크: 특강 ${(r.selfLectures||[]).length}개${(r.selfLectures||[]).length?' ('+(r.selfLectures||[]).map(E).join(', ')+')':''} · 상담 ${r.selfConsult?'받음':'없음'} · 파일 확인: ${r.found?`사진 ${r.found.photo?'있음':'없음'}, AI 문항 ${r.found.aiq?'작성':'미작성'}`:'일괄 심사 전(사진·AI 문항 가점은 파일 확인 뒤 제안됩니다)'}</p>
+    <button class="btn btn-sm" data-act="saveCheck" style="margin-top:10px">적격·가점 저장</button></div>
+`;
+  $('#drawer').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');}
+$('#drClose').addEventListener('click',()=>{$('#drawer').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');S.sel=null;renderTable();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.sel)$('#drClose').click();});
+$('#drBody').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const r=S.rows.find(x=>x.id===S.sel),act=b.dataset.act;
+  try{
+    if(act==='saveCheck'){const elig={docs:$('[data-el=docs]').checked,format:$('[data-el=format]').checked,qual:$('[data-el=qual]').checked,note:$('[data-el=note]').value.trim()},bonus={};
+      NP.BONUS.forEach(x=>bonus[x.key]=NP.clamp(Number($(`[data-bn=${x.key}]`).value)||0,0,x.max));await patch(r,{elig,bonus});toast('적격 여부와 가점을 저장했습니다.');renderAll();}
+    if(act==='applyPaste'){const o=NP.parseJudgeJson($('[data-el=paste]').value);await patch(r,{ai:o.judges,aiAvg:NP.summarize(o.judges),flags:o.flags||[],verify:o.verify||[],spec:o.spec||null});toast('심사 결과를 반영했습니다.');renderAll();}
+  }catch(x){toast('처리하지 못했습니다: '+x.message);}});
+$('#drJudge').addEventListener('click',async()=>{const r=S.rows.find(x=>x.id===S.sel);if(!r)return;const b=$('#drJudge');b.disabled=true;try{await judgeOne(r);toast('심사를 마쳤습니다.');}catch(x){toast('심사 실패: '+x.message);}b.disabled=false;renderAll();});
+
+/* ── AI 심사 ── */
+async function judgeOne(r){
+  if(!NP.isElig(r))throw new Error('부적격 출품작은 심사하지 않습니다.');
+  if(!S.demo)throw new Error('운영 모드에서는 ‘심사 결과 가져오기’로 반영합니다.');
+  await new Promise(z=>setTimeout(z,200));const judges=NP.demoJudge(r);
+  const p={ai:judges,aiAvg:NP.summarize(judges),flags:[]};if(!r.elig)p.elig=autoElig(r);await patch(r,p);}
+$('#autoElig').addEventListener('click',async()=>{const t=S.rows.filter(r=>!r.elig);for(const r of t)await patch(r,{elig:autoElig(r)});toast(`${t.length}건을 자동 점검했습니다. 부적격 건은 직접 확인해 주세요.`);renderAll();});
+$('#runAi').addEventListener('click',async()=>{if(S.running)return;const t=S.rows.filter(r=>NP.isElig(r)&&!judged(r));if(!t.length)return toast('심사할 출품작이 없습니다.');
+  S.running=true;S.stop=false;$('#prog').hidden=false;$('#stopAi').hidden=false;let ok=0,fail=0;
+  for(let i=0;i<t.length&&!S.stop;i++){$('#progTxt').textContent=`${i+1} / ${t.length} · ${t[i].id}`;$('#prog b').style.width=(i/t.length*100)+'%';
+    try{await judgeOne(t[i]);ok++;}catch(x){fail++;console.warn(t[i].id,x);}
+    renderTable();}
+  $('#prog b').style.width='100%';$('#progTxt').textContent=`완료 ${ok}건${fail?` · 실패 ${fail}건`:''}${S.stop?' (중지됨)':''}`;$('#stopAi').hidden=true;S.running=false;renderAll();});
+$('#stopAi').addEventListener('click',()=>{S.stop=true;});
+$('#openImp').addEventListener('click',()=>{$('#impBox').hidden=!$('#impBox').hidden;if(!$('#impBox').hidden)$('#impText').focus();});
+$('#impClose').addEventListener('click',()=>{$('#impBox').hidden=true;});
+$('#impApply').addEventListener('click',async()=>{const m=$('#impMsg');try{const items=NP.parseImport($('#impText').value);const known=new Set(S.rows.map(r=>r.id)),miss=items.filter(i=>!known.has(i.id)).map(i=>i.id);
+  const r=await NP.call('adminImport',{key:S.key,items:items.filter(i=>known.has(i.id))});await load();m.textContent=`${r.applied}건 반영`+(miss.length?` · 접수번호 불일치 ${miss.length}건(${miss.slice(0,5).join(', ')})`:'');toast('심사 결과를 가져왔습니다.');}catch(x){m.textContent='가져오지 못했습니다: '+x.message;}});
+
+/* ── CSV ── */
+function csvOf(rows){return '﻿'+rows.map(r=>r.map(v=>{v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',')).join('\r\n');}
+async function exportCsv(name,rows){const text=csvOf(rows);try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove();}catch(e){}
+  toast(await copy(text)?'CSV를 내려받고 클립보드에도 복사했습니다.':'CSV 내려받기를 시도했습니다.');}
+$('#csv').addEventListener('click',()=>{const rk=ranked();exportCsv('nextpick2026_1차심사.csv',[['순위','접수번호','이름','학번','단과대학','학과','지원기업','지원직무','적격',...NP.PERSONAS.map(p=>p.code),'평균','가점','합계','결과']].concat(rowsFiltered().map(r=>{const k=rk[r.id]||{};return[k.rank||'',r.id,r.name,r.sid,r.college,r.dept,r.company,r.job,!r.elig?'미확인':NP.isElig(r)?'적격':'부적격',...NP.PERSONAS.map(p=>((r.ai||[]).find(a=>a.id===p.id)||{}).total||''),judged(r)?r.aiAvg.total:'',bonusOf(r),totalOf(r)||'',k.res||''];})));});
+
+/* ── 페르소나 ── */
+function renderPj(){
+  $('#pjCards').innerHTML=NP.PERSONAS.map((p,i)=>`<div class="panel pj" style="--c:${p.color}"><span class="code">JUDGE 0${i+1} · ${p.code}</span><h3 style="font-size:19px;margin:4px 0 0">${p.nick} <span style="font-weight:400;color:var(--dim);font-size:13.5px">· ${p.role}</span></h3>
+    <dl><div><dt>2025년 근거</dt><dd>${p.evidence}</dd></div><div><dt>채점 규칙</dt><dd>${p.rule}</dd></div></dl>
+    <table class="sc" style="margin-top:10px"><tr><th>4인 평균 대비</th>${NP.CRITERIA.map(c=>`<th>${c.short.split('·')[0]}</th>`).join('')}<th>총점 평균</th></tr><tr><td>가감점</td>${NP.CRITERIA.map(c=>{const v=p.bias[c.key];return `<td style="color:${v>=1?'var(--green)':v<=-1?'#FF8B97':'inherit'}">${v>0?'+':''}${v.toFixed(1)}</td>`;}).join('')}<td>${p.mean2025}</td></tr></table></div>`).join('');
+  const B=NP.BASELINE_2025,ks=NP.CRITERIA.map(c=>[c.key,c.short]).concat([['total','총점']]);
+  $('#baseTbl').innerHTML='<thead><tr><th>항목</th><th class="n">하위 10%</th><th class="n">25%</th><th class="n">중앙</th><th class="n">75%</th><th class="n">상위 10%</th><th class="n">평균</th><th class="n">상위 20명</th></tr></thead><tbody>'+ks.map(([k,n])=>`<tr style="cursor:default"><td>${n}</td>${B.quant[k].map(v=>`<td class="n">${v.toFixed(1)}</td>`).join('')}<td class="n">${B.mean[k]}</td><td class="n">${k==='total'?'컷 '+B.cut20:B.top20[k]}</td></tr>`).join('')+'</tbody>';
+  $('#sysPrompt').textContent=NP.judgeSystemPrompt();}
+$('#copySys').addEventListener('click',async()=>toast(await copy(NP.judgeSystemPrompt())?'시스템 프롬프트를 복사했습니다.':'복사하지 못했습니다.'));
+
+/* ── 피드백 ── */
+function fbMsg({r,k}){return k.res==='부적격'?NP.ineligibleMessage(r):NP.feedbackMessage(r,{finalist:k.res==='본선',reserve:k.res==='예비'});}
+function fbRows(){const rk=ranked(),f=$('#fbFlt').value;if(f==='inel')return S.rows.filter(r=>r.elig&&!NP.isElig(r)).map(r=>({r,k:{rank:'-',res:'부적격'}}));return S.rows.filter(r=>rk[r.id]).filter(r=>f==='all'||(f==='fin'?rk[r.id].res==='본선':rk[r.id].res!=='본선')).sort((a,b)=>rk[a.id].rank-rk[b.id].rank).map(r=>({r,k:rk[r.id]}));}
+function renderFb(){const L=fbRows();$('#fbCount').textContent=`대상 ${L.length}명`;
+  $('#fbTbl tbody').innerHTML=L.map(({r,k})=>`<tr data-id="${r.id}" tabindex="0" class="${S.fbSel===r.id?'sel':''}"><td class="n">${k.rank}</td><td class="num">${r.id}</td><td>${E(nm(r))}</td><td class="n">${k.res==='부적격'?'-':totalOf(r).toFixed(2)}</td><td>${k.res}</td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--dim);padding:24px">심사를 마친 출품작이 없습니다. 먼저 1차 서류심사를 진행하세요.</td></tr>';
+  if(S.fbSel&&!L.find(x=>x.r.id===S.fbSel)){S.fbSel=null;$('#fbPrev').textContent='왼쪽 목록에서 참여자를 선택하세요.';$('#fbWho').textContent='대상을 선택하세요';$('#fbCopy').disabled=true;}}
+function pickFb(id){const x=fbRows().find(y=>y.r.id===id);if(!x)return;S.fbSel=id;const fin=x.k.res==='본선';$('#fbWho').textContent=`${nm(x.r)} · ${x.k.rank}위 · ${x.k.res}`;$('#fbPrev').textContent=fbMsg(x);$('#fbCopy').disabled=false;renderFb();}
+$('#fbTbl').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)pickFb(tr.dataset.id);});
+$('#fbTbl').addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('tr[data-id]');if(tr)pickFb(tr.dataset.id);}});
+$('#fbFlt').addEventListener('change',renderFb);
+$('#fbCopy').addEventListener('click',async()=>toast(await copy($('#fbPrev').textContent)?'안내문과 프롬프트를 복사했습니다.':'복사하지 못했습니다.'));
+$('#fbCsv').addEventListener('click',()=>exportCsv('nextpick2026_결과안내.csv',[['순위','접수번호','이름','연락처','이메일','결과','합계','안내문']].concat(fbRows().map(({r,k})=>[k.rank,r.id,r.name,r.phone,r.email,k.res,totalOf(r),fbMsg({r,k})]))));
+
+/* ── 설정 ── */
+function renderSt(){$('#resetDemo').hidden=!S.demo;
+  $('#conn').innerHTML=[['데이터 저장소',S.demo?'<span class="chip amber">이 브라우저(데모)</span> np-core.js의 API_URL이 비어 있습니다.':'<span class="chip green">Google Drive 연결됨</span>'],['AI 심사',S.demo?'데모 채점(규칙 기반 흉내)':'마감 뒤 일괄 심사 → 결과 가져오기'],['본선 인원',`${NP.CONFIG.FINALISTS}명 + 예비 ${RESERVE}명`],['접수 마감',NP.CONFIG.DEADLINE.replace('T',' ').slice(0,16)]].map(([a,b])=>`<div><span style="color:var(--dim);display:inline-block;min-width:110px">${a}</span>${b}</div>`).join('');}
+$('#resetDemo').addEventListener('click',()=>{NP.resetDemo();load().then(()=>toast('데모 데이터를 초기화했습니다.'));});
+})();
+</script>
+</body>
+</html>

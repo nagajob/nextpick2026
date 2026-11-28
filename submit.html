@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1B3F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B1B3F'/%3E%3Cpath d='M14 46V18h7l12 17V18h7v28h-7L21 29v17z' fill='%23fff'/%3E%3Ccircle cx='50' cy='22' r='5' fill='%23FF3B4E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/np.css">
+<link rel="stylesheet" href="assets/site.css">
+<title>작성한 파일 제출 · 2026 NEXT PICK</title>
+<meta name="description" content="2026 NEXT PICK 출품작 제출. 한글 파일 1개를 올리고 기본 정보를 적으면 접수번호가 바로 나옵니다.">
+<meta name="robots" content="noindex">
+</head>
+<body>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V9M7 13l5-5 5 5M5 4h14"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+</defs></svg>
+<header class="subnav"><div class="wrap nav-in"><a class="back" href="index.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>대회 안내</a><span class="ttl">작성한 파일 제출</span><a class="btn btn-sm" href="guide.html">작성 도우미</a></div></header>
+
+<main>
+<section>
+  <div class="wrap wiz">
+    <div class="demo-flag" id="demoFlag" hidden><span>체험용 화면 · 제출해도 실제로 접수되지 않습니다</span><button type="button" aria-label="안내 닫기" onclick="this.parentElement.hidden=true"><svg class="icon"><use href="#i-x"/></svg></button></div>
+
+    <div class="panel state" id="applyOff" hidden>
+      <h2>현재 온라인 접수를 준비 중입니다</h2>
+      <p>접수가 열리면 이 자리에서 파일을 올릴 수 있습니다. 먼저 출품 양식을 내려받아 작성해 두세요.</p>
+      <div class="row-btns" style="justify-content:center"><a class="btn btn-primary" data-form-dl data-pos="apply" download><svg class="icon" aria-hidden="true"><use href="#i-dl"/></svg>출품 양식 받기</a><a class="btn" href="guide.html">작성 도우미</a></div>
+      <p class="contact" style="margin-top:14px" data-contact></p>
+    </div>
+    <div class="panel state" id="applyClosed" hidden>
+      <h2>접수가 마감되었습니다</h2>
+      <p><span data-result1></span>에 1차 결과를 발표합니다. 결과는 개별로도 안내합니다. 접수번호와 제출한 파일은 아래에서 확인할 수 있습니다.</p>
+      <div class="row-btns" style="justify-content:center"><a class="btn" href="index.html#schedule">진행 일정 보기</a><a class="btn" href="#lookup">내 접수 확인</a></div>
+      <p class="contact" style="margin-top:14px" data-contact></p>
+    </div>
+
+    <form id="form" novalidate hidden>
+      <div id="formBody">
+        <div class="wiz-top"><span class="k"><span data-deadline-short></span> 마감 <b data-dday style="color:var(--red)"></b></span><span class="k" id="wizPos">1 / 4</span></div>
+        <div class="wiz-bar" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+        <p class="demo-note" id="demoNote" hidden><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>체험용 화면입니다. 여기서 제출해도 실제로 접수되지 않습니다.</p>
+
+        <section class="wstep on" data-step="1" aria-label="1단계">
+          <h2>처음 내나요, 다시 내나요?</h2>
+          <p class="lead">마감 전까지 같은 접수번호로 파일을 다시 올릴 수 있습니다. 마지막에 올린 파일로 심사합니다.</p>
+          <fieldset class="mode-pick"><legend>제출 방법</legend>
+            <label class="mode"><input type="radio" name="mode" value="new" checked><span><b>처음 제출</b><small>아직 접수번호가 없어요</small></span></label>
+            <label class="mode"><input type="radio" name="mode" value="re"><span><b>다시 제출</b><small>접수번호가 있어요</small></span></label>
+          </fieldset>
+          <div class="re-box" id="reBox" hidden>
+            <div class="grid g2">
+              <div class="field"><label class="req" for="f-edit">접수번호</label><input class="input" id="f-edit" name="editId" placeholder="NP26-0000" autocomplete="off"><span class="err"></span></div>
+              <div class="field"><label class="req" for="f-sid-re">학번</label><input class="input" id="f-sid-re" inputmode="numeric" placeholder="8자리" autocomplete="off"><span class="err"></span></div>
+            </div>
+            <div class="row-btns" style="margin-top:0"><button type="button" class="btn btn-sm" id="reCheck">지금 심사 대상인 파일 확인</button><a class="btn btn-sm btn-ghost" href="#lookup">접수번호를 잊었어요</a></div>
+            <p class="re-cur" id="reCur" role="status" hidden></p>
+          </div>
+          <div class="wnav"><button type="button" class="btn btn-primary next" data-next>다음: 파일 올리기</button></div>
+        </section>
+
+        <section class="wstep" data-step="2" aria-label="2단계">
+          <h2>출품작 파일을 올려 주세요</h2>
+          <p class="lead">작성한 출품 양식(HWP 또는 HWPX) 1개, 20MB 이하. 증명사진이 커서 넘치면 사진 용량을 줄여 다시 저장하세요.</p>
+          <div class="field"><label class="drop" id="drop" for="f-file"><svg class="icon" style="width:26px;height:26px" aria-hidden="true"><use href="#i-up"/></svg><span id="dropTxt">여기를 눌러 파일을 고르거나 끌어다 놓으세요</span><span class="hint" id="dropHint"></span></label>
+            <input type="file" id="f-file" accept=".hwp,.hwpx" class="sr-only" aria-describedby="fileErr" aria-label="출품작 파일 (HWP 또는 HWPX)"><span class="err" id="fileErr" role="alert"></span></div>
+          <details class="acc pre-check"><summary>올리기 전에 확인할 것</summary><ul>
+            <li>이력서에 희망 기업과 직무를 적었나요?</li><li>자기소개서 1~4번이 글자 수 안에 들어가나요?</li><li>5번(선택)을 쓰지 않았다면 양식에서 5번 항목을 지웠나요?</li><li>참가신청서 동의란에 서명했나요?</li></ul></details>
+          <div class="wnav"><button type="button" class="btn" data-prev>이전</button><button type="button" class="btn btn-primary next" data-next>다음: 기본 정보</button></div>
+        </section>
+
+        <section class="wstep" data-step="3" aria-label="3단계">
+          <h2>기본 정보</h2>
+          <p class="lead">접수 확인과 결과 안내에 씁니다. <span style="color:var(--red)">*</span> 표시는 필수입니다.</p>
+          <div class="grid g2">
+            <div class="field"><label class="req" for="f-name">이름</label><input class="input" id="f-name" name="name" autocomplete="name" required><span class="err"></span></div>
+            <div class="field" id="sidField"><label class="req" for="f-sid">학번</label><input class="input" id="f-sid" name="sid" inputmode="numeric" placeholder="8자리" required><span class="err"></span></div>
+            <div class="field"><label class="req" for="f-college">단과대학</label><select class="select" id="f-college" name="college" required></select><span class="err"></span></div>
+            <div class="field"><label class="req" for="f-dept">학과(전공)</label><input class="input" id="f-dept" name="dept" required><span class="err"></span></div>
+            <div class="field"><label class="req" for="f-year">학년</label><select class="select" id="f-year" name="year" required><option value="">선택</option><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5 이상</option></select><span class="err"></span></div>
+            <div class="field"><label class="req" for="f-status">학적</label><select class="select" id="f-status" name="status" required><option value="">선택</option><option>재학</option><option>휴학</option><option value="유예">졸업유예</option></select><span class="err"></span></div>
+            <div class="field"><label class="req" for="f-phone">연락처</label><input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000" required><span class="err"></span></div>
+            <div class="field"><label class="req" for="f-email">이메일</label><input class="input" id="f-email" name="email" type="email" autocomplete="email" required><span class="err"></span></div>
+            <div class="field"><label class="req" for="f-company">지원 기업</label><input class="input" id="f-company" name="company" required><span class="err"></span></div>
+            <div class="field"><label class="req" for="f-job">지원 분야(직무)</label><input class="input" id="f-job" name="job" required><span class="err"></span></div>
+          </div>
+          <div class="wnav"><button type="button" class="btn" data-prev>이전</button><button type="button" class="btn btn-primary next" data-next>다음: 가점 확인·동의</button></div>
+        </section>
+
+        <section class="wstep" data-step="4" aria-label="4단계">
+          <h2>가점 확인과 동의</h2>
+          <p class="lead">가점은 해당하는 것만 체크하세요. 담당자가 이수·상담 기록과 대조해 확정합니다. 증명사진과 5번 문항은 제출한 파일에서 확인합니다.</p>
+          <fieldset class="fs"><legend>가점 해당 여부 (선택)</legend>
+            <div id="selfLec"></div>
+            <label class="check"><input type="checkbox" name="selfConsult"><span>대학일자리본부 입사서류 컨설팅 상담을 받았거나 받을 예정입니다 <span class="chip amber">3점</span></span></label>
+          </fieldset>
+          <fieldset class="fs"><legend>동의</legend>
+            <details class="acc" style="border:1px solid var(--line);border-radius:10px;padding:0 14px;margin-bottom:12px"><summary style="min-height:48px;font-size:var(--t-sm)">개인정보 수집·이용 및 저작권 안내 전문 보기</summary>
+            <div class="agree" style="margin-bottom:14px" tabindex="0">
+              <h5>「개인정보보호법」 제15조에 따른 개인정보 수집 및 이용, 제공 동의</h5>
+              <ul><li>수집항목: 이름, 학과, 학번, 학적, 연락처, 성별, 학년, 주소, 이메일 등 작성항목 (주민번호, 본인명의 계좌번호는 시상 대상자만 별도 수집)</li><li>주체: 국립한밭대학교 대학일자리본부 / 이용목적: 프로그램 운영·관리 및 예산 사용</li><li>이용·보유기간: 동의일로부터 사업 종료 시까지</li></ul>
+              <h5>수집·이용 및 제3자 제공 동의</h5>
+              <ul><li>제공받는 자: 법령 및 본교 업무처리를 위한 계약에 의한 자</li><li>이용 목적: 법령에 따른 처리, 회원 요청 민원 처리, 본교 요청 업무 및 행정처리, 회원 편익 제공</li><li>제공 항목: 수집 항목 중 목적에 맞는 최소한의 항목</li><li>보유 및 이용기간: 대학 재학생 맞춤형 고용서비스 사업 종료까지</li></ul>
+              <h5>AI 서류심사 안내</h5>
+              <ul><li>처리 목적: 1차 서류심사(ATS 평가) 보조, 개인별 평가 결과 및 컨설팅 프롬프트 작성</li><li>처리 대상: 제출한 출품작 파일. 평가에는 지원 기업·직무, 이력서 기재사항, 자기소개서 본문만 사용합니다.</li><li>처리 방법: 생성형 AI로 학습한 평가항목별 심사 페르소나가 점수와 의견을 산출하며, 최종 결과는 담당자가 검토하여 확정합니다.</li></ul>
+              <h5>저작권 귀속 및 유의사항</h5>
+              <ul><li>제출된 서류는 반환하지 않으며, 본선 진출자로 선정되면 모의면접에 참여해야 합니다.</li><li>응모작 및 수상작은 고용노동부 ‘대학일자리플러스센터사업’ 종료 시까지 보관합니다. 수상작 양도범위: 제출 응모작 전체 / 대가: 경진대회 상품(금)</li><li>수상작의 창작적 각색·변형이 필요한 경우 수상자의 2차적 저작물 작성권 활용 동의를 받아 활용합니다. 미동의 시 상품 또는 상금을 지급하지 않습니다.</li><li>우수 출품작은 대학일자리본부가 비상업적 목적의 교육, 행사, 홍보에 활용할 수 있으며, 수상자 동의하에 일부 수정·가공될 수 있습니다.</li><li>최소한의 인적사항과 공적내용이 기관 홈페이지 등에 게재될 수 있습니다.</li></ul>
+              <p style="margin-top:10px">위 내용에 동의하지 않을 권리가 있으나, 동의하지 않으면 대회에 참가할 수 없습니다.</p>
+            </div></details>
+            <label class="check"><input type="checkbox" name="agree1" required><span class="req">개인정보 수집·이용 및 제3자 제공, AI 서류심사 처리에 동의합니다</span></label>
+            <label class="check"><input type="checkbox" name="agree2" required><span class="req">저작권 귀속 및 유의사항을 확인했으며 동의합니다</span></label>
+            <span class="err" id="agreeErr" role="alert"></span>
+          </fieldset>
+          <h3 class="h-sub">제출 내용 확인</h3>
+          <dl class="sum" id="sum"></dl>
+          <p class="file-sum" id="fileSum"></p>
+          <div class="submit-note" id="submitNote" role="alert" hidden><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span><span id="submitMsg"></span> <span class="contact" data-contact="문의 "></span></span></div>
+          <div class="wnav"><button type="button" class="btn" data-prev>이전</button><button type="submit" class="btn btn-primary next btn-lg" id="submit">제출하기</button></div>
+        </section>
+      </div>
+
+      <div class="done" id="formDone" tabindex="-1" hidden>
+        <div class="done-ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div>
+        <h2 class="done-h" id="doneTitle">접수되었습니다</h2>
+        <p class="demo-note" id="doneDemo" hidden><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>체험용 결과입니다. 실제로 접수되지 않았습니다.</p>
+        <dl class="rcpt">
+          <div><dt>접수번호</dt><dd><span class="rid" id="rid"></span></dd></div>
+          <div><dt>제출 파일</dt><dd id="rFile"></dd></div>
+          <div><dt>접수 시각</dt><dd id="rTs"></dd></div>
+          <div id="rFirstRow" hidden><dt>최초 접수</dt><dd id="rFirst"></dd></div>
+        </dl>
+        <p class="hint" id="rNote" style="margin:14px auto 0;max-width:560px"></p>
+        <div class="row-btns" style="justify-content:center"><button type="button" class="btn" id="copyRid"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>접수번호 복사</button><button type="button" class="btn btn-ghost" id="again">다른 파일로 다시 제출</button></div>
+        <div class="next-box">다음 일정 · <b>1차 결과 발표 <span data-result1></span></b> — 서류 적격자 전원에게 평가 결과와 AI 프롬프트를 보냅니다. <a href="index.html#schedule">전체 일정 보기</a></div>
+      </div>
+    </form>
+
+    <details class="fold lookup" id="lookup"><summary>접수번호를 잊었나요? <small>학번 + 연락처로 조회</small></summary>
+      <form class="fb" id="lkForm" novalidate>
+        <p class="hint" style="margin-bottom:12px">학번과 접수할 때 적은 연락처를 입력하면 접수번호와 지금 심사 대상인 파일을 확인할 수 있습니다.</p>
+        <div class="grid g2">
+          <div class="field"><label for="lk-sid">학번</label><input class="input" id="lk-sid" inputmode="numeric" placeholder="8자리" autocomplete="off"></div>
+          <div class="field"><label for="lk-phone">연락처</label><input class="input" id="lk-phone" type="tel" placeholder="010-0000-0000" autocomplete="off"></div>
+        </div>
+        <div class="row-btns"><button type="submit" class="btn" id="lkBtn">접수번호 조회</button></div>
+        <p class="re-cur" id="lkOut" role="status" hidden style="margin-top:12px"></p>
+        <p class="err" id="lkErr" role="alert"></p>
+      </form>
+    </details>
+    <p class="contact" style="margin-top:20px" data-contact></p>
+  </div>
+</section>
+</main>
+
+<footer class="site"><div class="wrap"><p><b>2026 NEXT PICK : AI 채용 시뮬레이션 리그</b> · 국립한밭대학교 대학일자리본부</p></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/np-core.js"></script>
+<script src="assets/np-ui.js"></script>
+<script>
+(function(){
+'use strict';
+const {$,$$,E,reduce,toast,copy,fmtTs,passed,smooth}=UI;
+UI.fill();UI.hashes();
+const C=NP.CONFIG,MODE=NP.mode(),MB=C.MAX_FILE_MB,MAXB=MB*1048576;
+const form=$('#form'),drop=$('#drop'),inp=$('#f-file');
+let file=null,mode='new',reqId=null,started=false,sending=false,step=1;
+const STATE=passed()?'closed':MODE==='off'?'off':'open';
+$('#form').hidden=STATE!=='open';$('#applyOff').hidden=STATE!=='off';$('#applyClosed').hidden=STATE!=='closed';$('#lookup').hidden=STATE==='off';
+$('#demoFlag').hidden=!(STATE==='open'&&MODE==='demo');$('#demoNote').hidden=MODE!=='demo';
+if(STATE==='open'&&UI.DL-Date.now()<2147483647)setTimeout(()=>{$('#form').hidden=true;$('#applyClosed').hidden=false;},UI.DL-Date.now()+500);
+const newReq=()=>'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+const sizeTxt=b=>b>=1048576?(b/1048576).toFixed(1)+'MB':Math.max(1,Math.round(b/1024))+'KB';
+function start(){if(started)return;started=true;NP.track('submit_start',{pos:mode});}
+
+/* 단계 이동 */
+function go(n){step=n;$$('.wstep').forEach(s=>s.classList.toggle('on',+s.dataset.step===n));$$('.wiz-bar i').forEach((i,k)=>i.classList.toggle('on',k<n));$('#wizPos').textContent=`${n} / 4`;
+  if(n===4)summary();const top=$('.wiz-top');top.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});const h=$(`.wstep[data-step="${n}"] h2`);h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}
+document.addEventListener('click',e=>{if(e.target.closest('[data-prev]'))go(step-1);if(e.target.closest('[data-next]')&&validate(step))go(step+1);});
+function setMode(m){mode=m==='re'?'re':'new';const r=$(`input[name="mode"][value="${mode}"]`);if(r)r.checked=true;
+  $('#reBox').hidden=mode!=='re';$('#sidField').hidden=mode==='re';$('#f-sid').required=mode!=='re';$('#submit').textContent=mode==='re'?'다시 제출하기':'제출하기';reqId=null;}
+$$('input[name="mode"]',form).forEach(r=>r.addEventListener('change',()=>setMode(r.value)));
+if(location.hash==='#resubmit')setMode('re');else setMode('new');
+$('#f-college').innerHTML='<option value="">선택</option>'+NP.COLLEGES.map(c=>`<option>${E(c)}</option>`).join('');
+$('#selfLec').innerHTML=NP.LECTURES.map((l,i)=>`<label class="check"><input type="checkbox" name="selfLec" value="${E(l)}"><span>[H-MOOC ${i+1}] ${E(l)} 이수 <span class="chip amber">1점</span></span></label>`).join('');
+const HINT=`HWP · HWPX 1개, ${MB}MB 이하`;$('#dropHint').textContent=HINT;
+
+/* 파일 */
+function fileSum(){$('#fileSum').innerHTML=`제출 파일: HWP·HWPX 1개, ${MB}MB 이하 · `+(file?`<b>${E(file.name)}</b> (${sizeTxt(file.size)})`:'아직 고른 파일이 없습니다');}
+function clearFile(msg){file=null;inp.value='';$('#dropTxt').textContent='여기를 눌러 파일을 고르거나 끌어다 놓으세요';$('#dropHint').textContent=HINT;drop.classList.remove('has');$('#fileErr').textContent=msg||'';if(msg)inp.setAttribute('aria-invalid','true');fileSum();}
+function pick(f){if(!f)return;start();reqId=null;const ext=(f.name.match(/\.([^.]+)$/)||[])[1]||'';
+  if(!/^(hwp|hwpx)$/i.test(ext))return clearFile(`HWP 또는 HWPX 파일을 다시 선택해 주세요. 방금 고른 파일은 ${ext?ext.toUpperCase()+' 파일입니다':'한글 파일이 아닙니다'}.`);
+  if(f.size>MAXB)return clearFile(`파일이 ${MB}MB를 넘습니다(${sizeTxt(f.size)}). 증명사진 용량을 줄여 다시 저장한 뒤 HWP 또는 HWPX 파일을 다시 선택해 주세요.`);
+  if(f.size<2000)return clearFile('파일이 비어 있는 것 같습니다. HWP 또는 HWPX 파일을 다시 선택해 주세요.');
+  file=f;inp.removeAttribute('aria-invalid');$('#fileErr').textContent='';$('#dropTxt').textContent=f.name;$('#dropHint').textContent=sizeTxt(f.size)+' · 다른 파일로 바꾸려면 다시 누르세요';drop.classList.add('has');fileSum();}
+inp.addEventListener('change',()=>pick(inp.files[0]));
+['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over');}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over');}));
+drop.addEventListener('drop',e=>pick(e.dataTransfer.files[0]));
+form.addEventListener('input',e=>{if(e.target.name==='mode'||e.target===inp)return;start();reqId=null;const f=e.target.closest('.field');if(f){const er=$('.err',f);if(er)er.textContent='';e.target.removeAttribute('aria-invalid');}if(e.target.name&&e.target.name.startsWith('agree'))$('#agreeErr').textContent='';});
+fileSum();
+
+function collect(){const fd=new FormData(form),o={};['name','sid','college','dept','year','status','phone','email','company','job'].forEach(k=>o[k]=(fd.get(k)||'').toString().trim());
+  if(mode==='re'){o.sid=$('#f-sid-re').value.trim();o.editId=$('#f-edit').value.trim().toUpperCase();}else o.editId='';
+  o.selfLectures=fd.getAll('selfLec');o.selfConsult=!!fd.get('selfConsult');o.agree=!!(fd.get('agree1')&&fd.get('agree2'));return o;}
+function summary(){const o=collect();$('#sum').innerHTML=[['제출 방법',mode==='re'?`다시 제출 · ${E(o.editId)}`:'처음 제출'],['이름',o.name],['학번',o.sid],['소속',`${o.college} ${o.dept} ${o.year}학년 ${o.status==='유예'?'졸업유예':o.status}`],['연락처',`${o.phone} · ${o.email}`],['지원',`${o.company} · ${o.job}`]].map(([k,v])=>`<div><dt>${k}</dt><dd>${E(v)}</dd></div>`).join('');}
+function mark(el,m){const f=el.closest('.field'),er=f&&$('.err',f);if(er)er.textContent=m;el.setAttribute('aria-invalid','true');}
+function validate(n){const bad=[];const M=(el,m)=>{mark(el,m);bad.push(el);};
+  if(n===1&&mode==='re'){const ed=$('#f-edit'),sr=$('#f-sid-re');
+    if(!/^NP26-\d{4}$/i.test(ed.value.trim()))M(ed,ed.value.trim()?'NP26-0000 형식으로 입력해 주세요.':'접수번호를 입력해 주세요.');
+    if(!/^\d{8}$/.test(sr.value.trim()))M(sr,sr.value.trim()?'학번 8자리 숫자를 입력해 주세요.':'학번을 입력해 주세요.');}
+  if(n===2&&!file){$('#fileErr').textContent='출품작 파일(HWP 또는 HWPX)을 골라 주세요.';inp.setAttribute('aria-invalid','true');bad.push(inp);}
+  if(n===3){$$('.wstep[data-step="3"] [required]').forEach(el=>{if(!el.closest('[hidden]')&&!el.value.trim())M(el,'필수 항목입니다.');});
+    const sid=$('#f-sid'),ph=$('#f-phone'),em=$('#f-email');
+    if(mode!=='re'&&sid.value.trim()&&!/^\d{8}$/.test(sid.value.trim()))M(sid,'학번 8자리 숫자를 입력해 주세요.');
+    if(ph.value.trim()&&!/^01\d[- ]?\d{3,4}[- ]?\d{4}$/.test(ph.value.trim()))M(ph,'010-0000-0000 형식으로 입력해 주세요.');
+    if(em.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim()))M(em,'이메일 주소를 확인해 주세요.');}
+  if(n===4){const ok=collect().agree;$('#agreeErr').textContent=ok?'':'두 항목 모두 동의해야 제출할 수 있습니다.';if(!ok)bad.push(form.elements.agree1.checked?form.elements.agree2:form.elements.agree1);}
+  if(!bad.length)return true;
+  bad.sort((a,b)=>a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
+  const first=bad[0],vis=first===inp?drop:first;vis.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});first.focus({preventScroll:true});NP.track('submit_error',{code:'required'});return false;}
+const toB64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=()=>rej(Object.assign(new Error('파일을 읽지 못했습니다. 파일을 다시 선택해 주세요.'),{code:'format'}));r.readAsDataURL(f);});
+function btnIdle(){const b=$('#submit');b.disabled=false;b.removeAttribute('aria-busy');b.textContent=mode==='re'?'다시 제출하기':'제출하기';}
+form.addEventListener('submit',async e=>{e.preventDefault();if(sending)return;
+  if(passed()){$('#form').hidden=true;$('#applyClosed').hidden=false;toast('접수가 마감되었습니다.');return;}
+  $('#submitNote').hidden=true;
+  for(const n of [1,2,3,4]){if(!validate(n)){if(step!==n)go(n);return;}}
+  sending=true;const b=$('#submit');b.disabled=true;b.setAttribute('aria-busy','true');b.textContent='파일을 보내는 중입니다… 창을 닫지 마세요';
+  if(!reqId)reqId=newReq();const o=collect();
+  try{const r=await NP.call('submit',{form:o,file:{name:file.name,data:await toB64(file)},reqId});showDone(r,o);NP.track(r.rev>1?'resubmit_success':'submit_success',{pos:mode});reqId=null;}
+  catch(x){const code=x.code||'server';
+    $('#submitMsg').textContent='제출하지 못했습니다. '+x.message+(code==='network'?' 다시 눌러도 두 번 접수되지 않습니다.':' 입력한 내용은 그대로 있습니다.');
+    $('#submitNote').hidden=false;$('#submitNote').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});NP.track('submit_error',{code});
+    if(code!=='network')reqId=null;if(code==='closed'){$('#form').hidden=true;$('#applyClosed').hidden=false;}}
+  sending=false;btnIdle();});
+function showDone(r,o){const re=(r.rev||1)>1,demo=!!r.demo;
+  $('#doneTitle').textContent=demo?'체험 접수가 끝났습니다':re?'다시 접수되었습니다':'접수되었습니다';$('#doneDemo').hidden=!demo;
+  $('#rid').textContent=r.id;$('#rFile').textContent=r.fileName||(file&&file.name)||'-';$('#rTs').textContent=fmtTs(r.ts);
+  $('#rFirstRow').hidden=!re;if(re)$('#rFirst').textContent=fmtTs(r.firstTs);
+  $('#rNote').textContent=re?`같은 접수번호로 파일이 교체되었습니다. 이 파일(${r.rev}번째 제출본)을 심사하며, 이전 제출본은 심사하지 않습니다.`:'접수번호를 적어 두세요. 마감 전에 다시 제출할 때 필요합니다. 잊었다면 학번과 연락처로 조회할 수 있습니다.';
+  $('#formDone').dataset.sid=o.sid;$('#formBody').hidden=true;$('#formDone').hidden=false;$('#formDone').focus({preventScroll:true});$('#form').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});toast(demo?'체험 접수가 끝났습니다.':'접수되었습니다.');}
+$('#copyRid').addEventListener('click',async()=>toast(await copy($('#rid').textContent)?'접수번호를 복사했습니다.':'복사하지 못했습니다. 접수번호를 직접 적어 두세요.'));
+function toResubmit(id,sid){$('#formDone').hidden=true;$('#formBody').hidden=false;setMode('re');$('#f-edit').value=id||'';$('#f-sid-re').value=sid||'';clearFile();$('#reCur').hidden=true;go(1);}
+$('#again').addEventListener('click',()=>toResubmit($('#rid').textContent,$('#formDone').dataset.sid));
+function curTxt(r){return `지금 심사 대상: ${r.fileName||'-'} · 최종 제출 ${fmtTs(r.ts)}${(r.rev||1)>1?` (${r.rev}번째 제출본, 최초 접수 ${fmtTs(r.firstTs)})`:''}`;}
+$('#reCheck').addEventListener('click',async e=>{const b=e.currentTarget,out=$('#reCur'),id=$('#f-edit').value.trim().toUpperCase(),sid=$('#f-sid-re').value.trim();
+  if(!/^NP26-\d{4}$/.test(id)||!/^\d{8}$/.test(sid)){out.hidden=false;out.textContent='접수번호(NP26-0000)와 학번 8자리를 먼저 입력해 주세요.';return;}
+  b.disabled=true;try{const r=await NP.call('lookup',{sid,id});out.textContent=curTxt(r)+'. 새로 올리는 파일로 교체됩니다.';}catch(x){out.textContent=x.message;}out.hidden=false;b.disabled=false;});
+$('#lkForm').addEventListener('submit',async e=>{e.preventDefault();const sid=$('#lk-sid').value.trim(),phone=$('#lk-phone').value.trim(),err=$('#lkErr'),out=$('#lkOut'),b=$('#lkBtn');err.textContent='';out.hidden=true;
+  if(!/^\d{8}$/.test(sid)){err.textContent='학번 8자리 숫자를 입력해 주세요.';$('#lk-sid').focus();return;}
+  if(!/^01\d[- ]?\d{3,4}[- ]?\d{4}$/.test(phone)){err.textContent='접수할 때 적은 연락처를 010-0000-0000 형식으로 입력해 주세요.';$('#lk-phone').focus();return;}
+  b.disabled=true;b.textContent='조회하는 중…';
+  try{const r=await NP.call('lookup',{sid,phone});out.innerHTML=`접수번호 <b class="num">${E(r.id)}</b><br>${E(curTxt(r))}${STATE==='open'?`<br><button type="button" class="btn btn-sm" id="lkRe" style="margin-top:8px">이 접수번호로 다시 제출</button>`:''}`;out.hidden=false;NP.track('lookup_success');
+    const re=$('#lkRe');if(re)re.addEventListener('click',()=>toResubmit(r.id,sid));}
+  catch(x){err.textContent=x.message;}
+  b.disabled=false;b.textContent='접수번호 조회';});
+})();
+</script>
+</body>
+</html>
