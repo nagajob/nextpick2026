@@ -16,9 +16,9 @@ const fmtTs=t=>{if(!t)return '-';const k=kst(t);return `${k.y}. ${k.m}. ${k.d}.(
 const passed=()=>Date.now()>DL;
 const SC=Object.fromEntries(NP.SCHEDULE.map(s=>[s.key,s]));
 const today=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);
-/* 시기: open(접수 중) · closed(마감~1차 발표 전) · result(1차 발표 후) */
-function phase(){if(!passed())return 'open';const r=SC.result1;const t=today();return (r&&r.start&&t>=r.start&&(Date.now()>=new Date(r.start+'T17:00:00+09:00').getTime()))?'result':'closed';}
-function dday(){const left=DL-Date.now(),d=Math.floor(left/864e5);return left<=0?'':d===0?'D-DAY':'D-'+d;}
+/* 시기: open(본선 진출자 발표 전 — 마감 시각이 지나도 제출은 계속 받음, 담당자 결정 11. 30.) · result(발표 후) */
+function phase(){const r=SC.result1;return (r&&r.start&&Date.now()>=new Date(r.start+'T17:00:00+09:00').getTime())?'result':'open';}
+function dday(){const left=DL-Date.now(),d=Math.floor(left/864e5);return left<=0?'마감일 지남':d===0?'D-DAY':'D-'+d;}
 
 /* 공통 값 채우기: 같은 정보는 한 곳(np-core.js)에서만 */
 function fill(){

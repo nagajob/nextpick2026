@@ -12,7 +12,7 @@
     /* 영상 위 HTML 스캔·PICK 오버레이. v0.3.6부터 스캔·충돌·PICK이 영상 안에 그려져 있어 끔(null).
        영상에 그런 연출이 없는 영상으로 바꿀 때만 { desktop:{dur,impact,l,r}, mobile:{...} } 형식으로 다시 채운다(HANDOFF 참고) */
     HERO_FX: null,
-    DEADLINE: '2026-12-08T23:59:59+09:00', // 접수 마감 12. 8.(화) 23:59 (한국시간). backend/Code.gs의 DEADLINE과 같게
+    DEADLINE: '2026-12-09T23:59:59+09:00', // 접수 마감 12. 9.(수) 23:59 (한국시간, 11. 30. 하루 연장). 표시용이며 지나도 제출은 막지 않음(담당자 결정 11. 30.). backend/Code.gs의 DEADLINE과 같게
     TARGET: 70,                  // 모집 인원
     FINALISTS: 20,               // 본선 진출 인원
     MIN_N: 10,                   // 이퀄라이저를 '올해 출품작' 기준으로 전환하는 최소 접수 건수
@@ -103,11 +103,11 @@
     { t: '서류/면접 대비 꿀팁이 많은 상세한 랜딩페이지가 좋았다.', tag: '작성 가이드' }
   ];
   const SCHEDULE = [
-    { key: 'apply',   label: '출품작 접수',   date: '~ 12. 8.(화) 마감', start: '2026-11-01', end: '2026-12-08', where: '온라인(이 페이지)',
+    { key: 'apply',   label: '출품작 접수',   date: '~ 12. 9.(수) 23:59 마감', start: '2026-11-01', end: '2026-12-09', where: '온라인(이 페이지)',
       body: '한글 양식(신청서 · 이력서 · 자기소개서)을 내려받아 작성한 뒤 이 페이지에서 올립니다. 작성 가이드와 특강을 함께 활용하세요.' },
-    { key: 'screen',  label: '1차 ATS 서류심사', date: '12. 9.(수)', start: '2026-12-09', end: '2026-12-09', where: '대학일자리본부',
+    { key: 'screen',  label: '1차 ATS 서류심사', date: '12. 10.(목)', start: '2026-12-10', end: '2026-12-10', where: '대학일자리본부',
       body: '서류 적격 여부 확인 후, AI 심사 페르소나 4명이 5개 항목으로 평가합니다.' },
-    { key: 'result1', label: '1차 결과 발표', date: '12. 10.(목) 17:00', start: '2026-12-10', end: '2026-12-10', where: '홈페이지 · 개별 안내',
+    { key: 'result1', label: '본선 진출자 발표', date: '12. 10.(목) 17:00', start: '2026-12-10', end: '2026-12-10', where: '홈페이지 · 개별 안내',
       body: '본선 진출자 20명 발표. 서류 적격 요건을 통과한 출품자 전원에게 항목별 평가 결과와 AI 프롬프트를, 부적격 출품자에게는 부적격 사유를 개별 안내합니다.' },
     { key: 'coach',   label: '1:1 면접 컨설팅', date: '12. 11.(금) ~ 12. 17.(목)', start: '2026-12-11', end: '2026-12-17', where: '비대면',
       body: '본선 진출자 대상. 제출한 지원서를 바탕으로 1인 1회, 60분간 모의면접 컨설팅을 받습니다.' },
@@ -823,7 +823,6 @@ H. 다른 기업의 AI 활용 문항(1,000자 이상)에 쓸 때 늘릴 곳 2개
     if (action === 'submit') {
       const f = p.form; let row = db.rows.find(r => r.sid === f.sid);
       if (row && p.reqId && row.reqId === p.reqId) return receipt(row, true); // 같은 요청을 다시 보낸 경우(응답 유실 후 재시도): 새로 저장하지 않고 같은 결과
-      if (Date.now() > new Date(CONFIG.DEADLINE).getTime()) throw new Error('접수가 마감되었습니다.');
       if (row && row.id !== f.editId) throw new Error('이미 접수된 학번입니다. 다시 제출하려면 ‘기존 파일 다시 제출’을 고르고 접수번호를 입력해 주세요.');
       if (!row && f.editId) throw new Error('접수번호와 학번이 일치하는 출품작이 없습니다.');
       const now = kstNow();
