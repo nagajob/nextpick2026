@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23040817'/%3E%3Cpath d='M14 46V18h7l12 17V18h7v28h-7L21 29v17z' fill='%2322D3EE'/%3E%3Ccircle cx='50' cy='22' r='5' fill='%23FF3B4E'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/np.css?v=0.7.10">
+<link rel="stylesheet" href="assets/np.css?v=0.7.11">
 <style>
 body{font-size:15px}
 .top{position:sticky;top:0;z-index:50;background:rgba(4,8,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -94,6 +94,7 @@ pre.code{white-space:pre-wrap;font:12.5px/1.6 var(--f-body);background:rgba(4,8,
       <div class="kpis" id="kpis"></div>
       <div class="two">
         <div class="panel"><h3>일자별 접수</h3><div class="days" id="days"></div></div>
+        <div class="panel"><h3>일자별 방문·전환 <span class="hint" style="font-weight:400">· 첫 화면 열림 횟수 기준(사람 수 아님, 새로고침도 셈)</span></h3><div id="visits"></div></div>
         <div class="panel"><h3>단과대학별 참여 <span class="hint" style="font-weight:400">· 흰 선 = 2025년 비율</span></h3><div id="colleges"></div></div>
       </div>
       <div class="two">
@@ -167,8 +168,8 @@ pre.code{white-space:pre-wrap;font:12.5px/1.6 var(--f-body);background:rgba(4,8,
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/np-core.js?v=0.7.10"></script>
-<script src="assets/np-admin.js?v=0.7.10"></script>
+<script src="assets/np-core.js?v=0.7.11"></script>
+<script src="assets/np-admin.js?v=0.7.11"></script>
 <script>
 (function(){
 'use strict';
@@ -196,7 +197,7 @@ function autoElig(r){const docs=!!(r.file&&r.file.name),fmt=!(r.found&&r.found.f
 /* ── 로그인 ── */
 if(NP.isDemo())$('#gateHint').textContent='데모 모드입니다. 아무 값이나 입력하면 예시 데이터로 들어갑니다.';
 $('#login').addEventListener('submit',async e=>{e.preventDefault();S.key=$('#key').value.trim();$('#loginErr').textContent='';try{await load();$('#gate').hidden=true;$('#app').hidden=false;}catch(x){$('#loginErr').textContent=x.message;}});
-async function load(){const r=await NP.call('adminList',{key:S.key});S.rows=r.rows;S.config=r.config||{};S.llm=!!r.llm;S.demo=!!r.demo;renderAll();}
+async function load(){const r=await NP.call('adminList',{key:S.key});S.rows=r.rows;S.config=r.config||{};S.events=r.events||[];S.llm=!!r.llm;S.demo=!!r.demo;renderAll();}
 $('#refresh').addEventListener('click',()=>load().then(()=>toast('새로 불러왔습니다.')).catch(x=>toast(x.message)));
 $('#mask').addEventListener('change',renderAll);
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.tab').forEach(t=>t.classList.toggle('cur',t.id==='t-'+b.dataset.t));});
@@ -209,6 +210,11 @@ function renderAll(){
   renderOv();renderTable();renderPj();renderFb();renderSt();if(S.sel)openDrawer(S.sel);
 }
 function hb(label,pct,val,mark){return `<div class="hb"><span>${label}</span><i><b style="width:${NP.clamp(pct,0,100)}%"></b>${mark!=null?`<u style="left:${mark}%"></u>`:''}</i><span>${val}</span></div>`;}
+function renderVisits(){
+  const ev=S.events||[];if(!ev.length){$('#visits').innerHTML='<p class="hint">서버 연결 상태에서 방문 기록이 쌓이면 표시됩니다.</p>';return;}
+  const tot=ev.reduce((a,o)=>{Object.keys(o).forEach(k=>{if(k!=='date')a[k]=(a[k]||0)+o[k];});return a;},{});
+  const row=o=>`<tr><td>${E(o.date.slice(5).replace('-','.'))}</td><td>${o.view}</td><td class="hint">${o.mobile} / ${o.desktop}</td><td>${o.form}</td><td>${o.start}</td><td><b>${o.ok}</b>${o.resubmit?` <span class="hint">+재${o.resubmit}</span>`:''}</td><td>${o.view?Math.round(o.form/o.view*100)+'%':'-'}</td><td>${o.form?Math.round(o.ok/o.form*100)+'%':'-'}</td></tr>`;
+  $('#visits').innerHTML=`<table class="tbl"><thead><tr><th>날짜</th><th>첫 화면 열림</th><th>폰 / PC</th><th>양식 받기</th><th>제출 시작</th><th>접수 완료</th><th>열림→양식</th><th>양식→접수</th></tr></thead><tbody>${ev.slice(-14).map(row).join('')}</tbody><tfoot><tr><th>합계</th><th>${tot.view}</th><th class="hint">${tot.mobile} / ${tot.desktop}</th><th>${tot.form}</th><th>${tot.start}</th><th>${tot.ok}</th><th>${tot.view?Math.round(tot.form/tot.view*100)+'%':'-'}</th><th>${tot.form?Math.round(tot.ok/tot.form*100)+'%':'-'}</th></tr></tfoot></table>`;}
 function renderSurvey(R){
   const S2=R.map(r=>r.survey).filter(Boolean),n=S2.length;$('#svBasis').textContent=`· 응답 ${n}명 / 접수 ${R.length}명`;
   if(!n){$('#svStat').innerHTML='<p class="hint">아직 응답이 없습니다.</p>';return;}
@@ -233,7 +239,7 @@ function renderOv(){
   $('#critBasis').textContent=basis==='ai'?`· AI 심사 ${src.length}건`:src.length?`· 데모 기준값 ${src.length}건`:'· AI 심사 결과를 가져오면 표시됩니다';
   $('#critAvg').innerHTML=NP.CRITERIA.map(c=>{const v=src.length?src.reduce((s,x)=>s+x[c.key],0)/src.length:0;return hb(c.short,v,v.toFixed(1)+'%',NP.BASELINE_2025.mean[c.key]);}).join('');
   const lec=R.filter(r=>(r.selfLectures||[]).length).length,con=R.filter(r=>r.selfConsult).length,ph=R.filter(r=>r.found&&r.found.photo).length,aq=R.filter(r=>r.found&&r.found.aiq).length;
-  renderSurvey(R);
+  renderSurvey(R); renderVisits();
   $('#bonusStat').innerHTML=[['특강 1개 이상 이수 (본인 체크)',lec],['입사서류 상담 (본인 체크)',con],['증명사진 첨부 (파일 확인)',ph],['AI 활용 문항 작성 (파일 확인)',aq]].map(([l,k])=>hb(l,n?k/n*100:0,`${k}명`)).join('');
 }
 function rowsFiltered(){const q=$('#q').value.trim().toLowerCase(),f=$('#flt').value,rk=ranked();
